@@ -451,9 +451,9 @@ table.models td:first-child { color: var(--ink); font-weight: 500; }
 .hit .src em { font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--nightGrey); }
 .hit .src em.cached { color: var(--accent2); }
 .hit p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #CFC8BC; }
-.score { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 10px; align-items: center; }
-.score i { display: block; height: 4px; background: var(--indigo2); border-radius: 2px; }
-.score span { font-size: 11px; color: var(--nightGrey); text-align: right; }
+.hit .score { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 10px; align-items: center; }
+.hit .score i { display: block; height: 4px; background: var(--indigo2); border-radius: 2px; }
+.hit .score span { font-size: 11px; color: var(--nightGrey); text-align: right; }
 .askl, .answered { list-style: none; margin: 0; padding: 0; }
 .askl li { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--nightHair); font-size: 15px; line-height: 1.35; }
 .askl li.top .qt { color: var(--accent2); }
@@ -757,7 +757,8 @@ html.deck-vt .slide { transition: none; }
 
 /* ---------------------------------------------------------------- narrow screens */
 @media (max-width: 1100px) {
-  .topnav { display: none; } .present-btn { margin-left: auto; }
+  .topnav { display: none; } #motionBtn { margin-left: auto; } #presentBtn { margin-left: 0; }
+  .score-wrap, .posmap-wrap { grid-template-columns: 1fr; }   /* the score table and the map get the full width: no inner scrollbar */
   .personas, .principles, .premortem { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .persona:nth-child(3), .principles li:nth-child(3), .premortem li:nth-child(3), .principles li:nth-child(5), .premortem li:nth-child(5) { padding-left: 0; border-left: 0; }
   .persona, .principles li, .premortem li { border-top: 1px solid var(--hair); }
