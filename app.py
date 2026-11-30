@@ -32,7 +32,9 @@ def stamp() -> float:
 
 
 @st.cache_data(show_spinner=False)
-def page(_stamp: float) -> str:
+def page(stamp: float) -> str:
+    """The assembled page; `stamp` (newest file time) is part of the cache key, so a push rebuilds it.
+    Never name it with a leading underscore: Streamlit leaves such arguments out of the key."""
     return build.page()
 
 
