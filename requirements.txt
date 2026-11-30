@@ -1,0 +1,3 @@
+# Mitate site on Streamlit Community Cloud. The page itself is static HTML/JS in site/; build.py inlines it.
+streamlit>=1.35.0,<2.0.0
+segno>=1.6

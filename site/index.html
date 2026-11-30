@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mitate for Clinics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mitate (見立て): a diagnostic second look for clinic doctors in Japan. It listens to the patient in their own language, reads what they bring, and shows the doctor what it could be, what must not be missed, the next question to ask and the evidence for each. Design thinking and pitch, Entrepreneurship Advanced 2026, TUAT.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<!--STYLE-->
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="ld-ring"></div><div class="ld-jp">見立て</div><div class="ld-word">Mitate</div><div class="ld-sub">a second look</div></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"><i></i></div>
+<div id="progress" aria-hidden="true"></div>
+
+<div class="topfade" aria-hidden="true"></div>
+<header class="topbar">
+  <a href="#hero" class="brand"><span class="brand-lens"></span>Mitate <span class="jp">見立て</span></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#empathize">Empathize</a><a href="#define">Define</a><a href="#ideate">Ideate</a><a href="#demo">Prototype</a><a href="#test">Test</a><a href="#competitors">Competitors</a><a href="#business">Business</a><a href="#pitch">Pitch</a>
+  </nav>
+  <button class="present-btn" id="motionBtn" aria-pressed="true" title="Smooth scrolling and parallax">Motion on</button>
+  <button class="present-btn" id="presentBtn" title="Presentation mode: arrow keys move section by section (P)">Present</button>
+</header>
+<div class="slide-count" id="slideCount" aria-hidden="true"></div>
+
+<main>
+<!-- ================================================================ HERO -->
+<section id="hero" class="night hero" data-title="Mitate">
+  <div class="hero-plate" id="heroPlate" aria-hidden="true" data-speed="0.78"><div class="plate-neg"></div><div class="plate-pos"></div><div class="lens-ring"></div><span class="lens-tag mono">見立て · second look</span></div>
+  <div class="hero-inner wrap" data-speed="1.14">
+    <div class="kicker light">Entrepreneurship Advanced 2026 · TUAT · team pitch</div>
+    <h1 class="hero-title"><span class="line"><span>Mitate</span></span><span class="line jp"><span>見立て</span></span></h1>
+    <p class="hero-lede"><span class="serif-i">A second look, before the first decision.</span>Mitate listens to the patient in their own language and reads what they bring. Then it gives the clinic doctor one screen: what it could be, what must not be missed, the next question to ask, and the evidence behind every line. The doctor decides.</p>
+    <div class="hero-cta">
+      <a href="#demo" class="btn solid">Run a consultation</a>
+      <a href="#empathize" class="btn ghost">Design thinking</a>
+      <a href="#pitch" class="btn ghost">The pitch</a>
+    </div>
+  </div>
+  <div class="hero-meta wrap">
+    <div><span class="mono">09 · 12 · 2026</span><span>Team pitch, Koganei</span></div>
+    <div><span class="mono">腸胃篇圖 · 1774</span><span>Plate from Kaitai Shinsho</span></div>
+    <div class="hint"><span class="mono">Move the lens</span><span>Under it: the translators' red notes, printed in 1774</span></div>
+    <div class="scroll-cue"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<!-- ================================================================ STATEMENT (pinned, builds with the scroll) -->
+<section id="statement" class="night statement" aria-label="Statement">
+  <div class="st-pin">
+    <div class="st-strips" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap"><p class="st-text" id="stText">A patient says <span class="jp">グルグル</span>. A translation app hears “dizzy”. Mitate keeps the word, checks the evidence, and asks the one question that could change the plan. <em>The doctor decides.</em></p></div>
+    <div class="st-cue mono" aria-hidden="true">keep scrolling</div>
+  </div>
+</section>
+
+<!-- ================================================================ 00 PROLOGUE -->
+<section id="prologue" class="paper2" data-title="Prologue">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">00</div>
+      <div><div class="kicker">Why the plate, why the name</div>
+      <h2 class="sec-title">In 1771 two doctors checked a book against the body. <em>Japan saw anatomy anew.</em></h2></div>
+    </div>
+    <div class="pro">
+      <div data-reveal>
+        <p class="body">On 4 March 1771 Sugita Genpaku and Maeno Ryōtaku watched a dissection at Kotsukappara in Edo. They had a Dutch anatomy book with them, <i>Ontleedkundige Tafelen</i>. Its drawings matched what they saw; the Chinese charts they had learned from did not.<a class="c" data-r="nagoya_kaitai"></a> They spent three years translating it and published <i>Kaitai Shinsho</i>, a new book of anatomy, in 1774.<a class="c" data-r="ndl_kaitai"></a> The plates were drawn by Odano Naotake. The red notes on the plate at the top of this page are part of the printed book.</p>
+        <p class="body">Mitate takes the same stance. A patient's story arrives in their own words. Mitate translates it, checks each suggestion against the evidence, and marks what the doctor should look at twice.</p>
+        <div class="then-now">
+          <div><div class="yr">1774</div><p>A translation lets Japanese doctors check old teaching against the body in front of them.</p></div>
+          <div><div class="yr accent">2026</div><p>A translation lets a clinic doctor check a first impression against the patient's own words and the evidence.</p></div>
+        </div>
+        <div class="word-row" aria-label="The same complaint in five languages">
+          <span class="jp">グルグル</span><span>chóng mặt</span><span>pusing</span><span class="jp">头晕</span><span>tontura</span><i>dizzy, in Japanese, Vietnamese, Indonesian, Chinese, Portuguese</i>
+        </div>
+        <p class="note">見立て (mitate) is what Japanese doctors call their diagnostic judgment. In art the word means seeing one thing as another: a stone as a mountain. Mitate is our working name.</p>
+      </div>
+      <div class="pro-figs" data-reveal>
+        <figure data-speed="0.9"><img src="img/book.webp" alt="Kaitai Shinsho on display: the title page with its ornate frame and an open text volume" width="960" height="558"><figcaption>Kaitai Shinsho, 1774: title page and first volume.</figcaption></figure>
+        <figure data-speed="1.12"><img src="img/front.webp" alt="The title cartouche of Kaitai Shinsho, reading 解體圖" width="345" height="724"><figcaption>解體圖, the title cartouche.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 01 PROBLEM -->
+<section id="problem" class="paper" data-title="Problem">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">01</div>
+      <div><div class="kicker">The problem</div>
+      <h2 class="sec-title">Diagnosis fails quietly, <em>and mostly in the conversation.</em></h2>
+      <p class="stand">Most missed diagnoses are common illnesses, missed in an ordinary visit: a question not asked, an exam not done, a test not ordered.</p></div>
+    </div>
+    <ul class="facts" data-reveal>
+      <li><b>Most of us</b><span>will meet at least one diagnostic error in our lives, sometimes with serious harm.<a class="c" data-r="nasem2015"></a></span></li>
+      <li><b class="accent">Four in five</b><span>missed diagnoses in primary care began in the visit itself: the history, the examination, the tests ordered. Most were common conditions.<a class="c" data-r="singh2013"></a></span></li>
+      <li><b>Stroke</b><span>is the leading cause of serious harm from missed diagnoses in the United States. Dizziness is one of the ways it hides.<a class="c" data-r="newmantoker2024"></a></span></li>
+      <li><b>About half</b><span>of lawsuits against internists in Japan are about diagnostic error, the leading cause.<a class="c" data-r="watari2021"></a></span></li>
+    </ul>
+    <div class="sub-head" data-reveal><div class="kicker">Why Japan, why now</div><h3 class="h3">Fewer hours, more languages, small clinics, and a regulator getting ready</h3></div>
+    <div class="why-now" data-reveal>
+      <div><p class="h">Fewer hours</p><p>Since April 2024 most hospital doctors' overtime is capped at 960 hours a year. The same patients, less time.<a class="c" data-r="mhlw_work"></a></p></div>
+      <div><p class="h">More languages</p><p>Foreign residents passed four million at the end of 2025, a record. More patients describe symptoms in a second language.<a class="c" data-r="isa2026"></a></p></div>
+      <div><p class="h">Small clinics</p><p>Japan has 105,207 general clinics. Almost all have no beds, and more than a third are owned by one doctor.<a class="c" data-r="mhlw_clinics"></a></p></div>
+      <div><p class="h">Rules taking shape</p><p>The regulator published draft review points for generative-AI medical devices in September 2026.<a class="c" data-r="pmda_genai"></a></p></div>
+    </div>
+    <div class="verdict" data-reveal><div class="kicker accent">Our diagnosis</div><p>Clinics do not lack AI. They lack <em>a hand-off</em>: a story told in another language, a doctor with five minutes, and nobody to check the rare thing that must not be missed.</p></div>
+  </div>
+</section>
+
+<!-- ================================================================ 02 EMPATHIZE -->
+<div class="divider" id="d-empathize" style="--img:url(img/div_listen.webp)">
+  <div class="dv-img" data-speed="0.72" role="img" aria-label="Ear and nose plates from Kaitai Shinsho, shown as a negative"></div>
+  <div class="dv-in wrap"><span class="dv-num" data-speed="1.22">02</span><div><span class="dv-jp">共感</span><h2 class="dv-t">Empathize</h2><p class="dv-l">Listen first: who struggles at the clinic, where, and why.</p></div></div>
+  <span class="dv-cap mono">耳篇圖 · 鼻篇圖: ear and nose, Kaitai Shinsho, 1774</span>
+</div>
+<section id="empathize" class="paper" data-title="Empathize">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">02</div>
+      <div><div class="kicker">Empathize · the people</div>
+      <h2 class="sec-title">One doctor, two patients, <em>and the person who pays.</em></h2>
+      <p class="stand">All four are composites we made up from public reports and our own clinic visits. Every quote is an assumption until a real person says it in an interview. <span class="tag assume">assumed</span></p></div>
+    </div>
+    <div class="personas" data-reveal>
+      <div class="persona primary"><div class="ini">M</div><h4>Dr. Mori, 58</h4><div class="role">Internist, runs a clinic alone in a town in the Tama hills. Primary user.</div>
+        <blockquote>“I don't need a machine to tell me it's a cold. I need it to tell me when it isn't.”</blockquote>
+        <dl><dt>Needs</dt><dd>A fast second look at the patients who don't fit; a clean note.</dd><dt>Pains</dt><dd>Five minutes a patient; no specialist nearby; patients he cannot fully understand.</dd></dl></div>
+      <div class="persona"><div class="ini">L</div><h4>Linh, 24</h4><div class="role">Master's student from Vietnam, living in Koganei.</div>
+        <blockquote>“I know the word for fever. I don't know how to say the pain is behind my eyes.”</blockquote>
+        <dl><dt>Needs</dt><dd>To tell her story in her own words, before the visit.</dd><dt>Pains</dt><dd>Paper questionnaires in Japanese; worries about cost; plays symptoms down.</dd></dl></div>
+      <div class="persona"><div class="ini">S</div><h4>Mr. Sato, 74</h4><div class="role">Retired, lives alone, takes several medicines.</div>
+        <blockquote>“It's just グルグル. It will pass.”</blockquote>
+        <dl><dt>Needs</dt><dd>His medicine handbook and his own words taken seriously.</dd><dt>Pains</dt><dd>Doesn't want to be a bother; forgets which pill is new.</dd></dl></div>
+      <div class="persona"><div class="ini">K</div><h4>Ms. Kato</h4><div class="role">Clinic manager. Buys the system.</div>
+        <blockquote>“Show me it saves time on a Monday morning, and that it is legal.”</blockquote>
+        <dl><dt>Needs</dt><dd>Shorter waits, less overtime, no new legal risk.</dd><dt>Pains</dt><dd>Thin margins; another login for staff; vendors who overpromise.</dd></dl></div>
+    </div>
+
+    <div class="sub-head" data-reveal><div class="kicker">Empathy map · Dr. Mori <span class="tag assume">assumed</span></div><h3 class="h3">What he says, thinks, does and feels on a Saturday morning</h3></div>
+    <div class="emap" data-reveal>
+      <div><h5>Says</h5><ul><li>“Tell me what I'm missing, not what I already know.”</li><li>“Where does that come from?”</li><li>“Not another login.”</li></ul></div>
+      <div><h5>Thinks</h5><ul><li>If I miss a stroke, it is on me.</li><li>The translation app turns every kind of dizziness into one word.</li><li>AI tools are written for American hospitals.</li></ul></div>
+      <div><h5>Does</h5><ul><li>Asks the same history questions for every dizzy patient.</li><li>Types the note while the patient talks.</li><li>Looks up drug side effects in the package insert between patients.</li></ul></div>
+      <div><h5>Feels</h5><ul><li>Responsible and rushed.</li><li>Alone on weekends, with no one to ask.</li><li>Curious about AI and wary of the hype.</li></ul></div>
+      <div class="centre">Dr. Mori</div>
+    </div>
+    <div class="pg" data-reveal>
+      <div><div class="kicker indigo">Gains he wants</div><ul><li>Confidence that the rare, dangerous cause was considered.</li><li>A note drafted in Japanese, ready to sign.</li><li>A patient who leaves feeling heard.</li></ul></div>
+      <div><div class="kicker accent">Pains he has</div><ul><li>Time: a full waiting room on Saturday.</li><li>Language: a patient who cannot say where it hurts.</li><li>Liability: the final judgment is his by law.<a class="c" data-r="mhlw_ai2018"></a></li></ul></div>
+    </div>
+
+    <div class="sub-head" data-reveal><div class="kicker">Journey map · Linh <span class="tag assume">assumed</span></div><h3 class="h3">From the first fever to a diagnosis: where her story gets lost</h3></div>
+    <div class="journey" id="journey" data-reveal></div>
+    <p class="note">The line is how Linh feels at each step: higher is better. Terracotta marks the moments Mitate is designed for.</p>
+
+    <div class="sub-head" data-reveal><div class="kicker">Interview guide · what we will ask next week</div><h3 class="h3">Questions that let people tell stories, not give ratings</h3></div>
+    <div class="qlist" data-reveal>
+      <div><div class="kicker">Doctors</div><ol><li>Tell us about the last patient who worried you after they left.</li><li>When did language last get in the way of a history?</li><li>Walk us through a dizzy patient, from the door to the decision.</li><li>Where do you look things up during a visit, and how long does it take?</li><li>What would make you distrust a suggestion from software?</li><li>Who decides what your clinic buys, and what convinces them?</li></ol></div>
+      <div><div class="kicker">Patients</div><ol><li>Tell us about the last time you felt ill in Japan. What did you do first?</li><li>What was hard to explain at the clinic?</li><li>How did you prepare for the visit?</li><li>What did you understand when you left? What did you not?</li><li>What happened after the visit?</li><li>Who would you trust to help you describe your symptoms?</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 03 DEFINE -->
+<div class="divider" id="d-define" style="--img:url(img/div_define.webp)">
+  <div class="dv-img" data-speed="0.72" role="img" aria-label="Muscle and skeleton plates from Kaitai Shinsho with red notes, shown as a negative"></div>
+  <div class="dv-in wrap"><span class="dv-num" data-speed="1.22">03</span><div><span class="dv-jp">定義</span><h2 class="dv-t">Define</h2><p class="dv-l">Say the problem in one sentence we can test.</p></div></div>
+  <span class="dv-cap mono">筋篇圖: muscles, Kaitai Shinsho, 1774</span>
+</div>
+<section id="define" class="paper2" data-title="Define">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">03</div>
+      <div><div class="kicker">Define · points of view</div>
+      <h2 class="sec-title">Three needs, <em>one insight.</em></h2></div>
+    </div>
+    <ul class="povs" data-reveal>
+      <li><b>Dr. Mori</b>, a solo clinic doctor, needs <i>a fast second look at the patients who don't fit</i>, because a missed stroke is rare for him and devastating for them.</li>
+      <li><b>Linh</b>, a student far from home, needs <i>to tell her story in her own words before the visit</i>, because her Japanese breaks down exactly where the details matter.</li>
+      <li><b>Mr. Sato</b>, who lives alone, needs <i>his medicines and his own words taken seriously</i>, because “it's just グルグル” can hide what matters.</li>
+    </ul>
+    <div class="sub-head" data-reveal><div class="kicker accent">The insight</div></div>
+    <div class="insight" data-reveal>
+      <blockquote>A strong model is not enough. <em>The hand-off is the product.</em></blockquote>
+      <div><p class="body">In a randomised trial, physicians given a chatbot did not reason better than physicians with ordinary resources, although the chatbot alone scored higher than both.<a class="c" data-r="goh2024"></a> Language models also follow guidelines poorly and change answers when the same facts arrive in a different order.<a class="c" data-r="hager2024"></a> What fails is how the machine and the doctor work together. That is a design problem.</p>
+      <div class="two-by-two" id="gohArt"></div></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker">How might we</div><h3 class="h3">Eight questions; we joined the two in terracotta</h3></div>
+    <ol class="hmw" data-reveal>
+      <li class="pick"><i>01</i>How might we give a clinic doctor a second look in the time it takes to read one screen?</li>
+      <li><i>02</i>How might we let every patient tell their story in their own language before the visit?</li>
+      <li><i>03</i>How might we make the must-not-miss causes impossible to overlook, without crying wolf?</li>
+      <li><i>04</i>How might we show the evidence behind each suggestion so a doctor can check it in seconds?</li>
+      <li class="pick"><i>05</i>How might we suggest the one question that would change the plan the most?</li>
+      <li><i>06</i>How might we keep patient data inside the clinic?</li>
+      <li><i>07</i>How might we stop doctors from trusting the machine too much?</li>
+      <li><i>08</i>How might we close the loop after the visit, in the patient's language?</li>
+    </ol>
+    <div class="chosen" data-reveal><div class="kicker accent">Our question, from 01 and 05</div><p>How might we give a clinic doctor a second look, with the next best question and its evidence, on one screen and in the patient's own words?</p></div>
+    <div class="sub-head" data-reveal><div class="kicker">Design principles</div><h3 class="h3">Five rules every screen must follow</h3></div>
+    <ul class="principles" data-reveal>
+      <li><i>01</i><b>The doctor decides</b><span>Mitate suggests and explains. The final judgment stays with the doctor, as Japanese law expects.<a class="c" data-r="mhlw_ai2018"></a></span></li>
+      <li><i>02</i><b>Every line shows its source</b><span>No source, no line. A doctor can open the passage in one tap.</span></li>
+      <li><i>03</i><b>Ask, don't tell</b><span>The next best question is worth more than a longer list.</span></li>
+      <li><i>04</i><b>Keep the patient's words</b><span>グルグル stays グルグル next to the translation.</span></li>
+      <li><i>05</i><b>Data stays home</b><span>The default runs inside the clinic. The cloud is opt-in.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ 04 IDEATE -->
+<div class="divider" id="d-ideate" style="--img:url(img/div_ideate.webp)">
+  <div class="dv-img" data-speed="0.72" role="img" aria-label="The palm of a hand with tendons, from Kaitai Shinsho, shown as a negative"></div>
+  <div class="dv-in wrap"><span class="dv-num" data-speed="1.22">04</span><div><span class="dv-jp">発想</span><h2 class="dv-t">Ideate</h2><p class="dv-l">Go wide before choosing: twenty-four ideas, four moments of a visit.</p></div></div>
+  <span class="dv-cap mono">再示二圖手掌: the palm, Kaitai Shinsho, 1774</span>
+</div>
+<section id="ideate" class="paper" data-title="Ideate">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">04</div>
+      <div><div class="kicker">Ideate · the idea bank</div>
+      <h2 class="sec-title">Twenty-four ideas. <em>Several need no AI at all.</em></h2>
+      <p class="stand">Filter by the moment of the visit. Ideas in terracotta made the concept. Point at a dot on the chart below to find its idea.</p></div>
+    </div>
+    <div class="ideas-ctl" data-reveal><div class="seg" id="ideaFilter"></div><label class="toggle"><input type="checkbox" id="ideaPicks"> Show the picks only</label></div>
+    <ul class="ideas" id="ideaList" data-reveal></ul>
+    <div class="sub-head" data-reveal><div class="kicker">Who solved this elsewhere</div><h3 class="h3">Four analogies we borrowed from</h3></div>
+    <div class="analog" data-reveal>
+      <div><b>Pilots' cross-check</b><p>Two people read the same checklist aloud. Mitate is the second reader, never the pilot.</p></div>
+      <div><b>Air-traffic read-back</b><p>The listener repeats the order. Mitate shows the doctor's plan back to the patient in the patient's language.</p></div>
+      <div><b>The translators' notes of 1774</b><p>Red ink next to the printed plate. Mitate keeps the patient's words and adds its notes beside them.</p></div>
+      <div><b>A chess engine's best move</b><p>It shows the next move, not the whole game. Mitate shows the next question.</p></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker">Choosing</div><h3 class="h3">Desirable, feasible, viable: our scores for the eight strongest ideas</h3></div>
+    <div class="score-wrap" data-reveal>
+      <div class="matrix-wrap"><table class="score" id="scoreTable"></table><p class="note">Scores 1 to 5 are the team's judgement on 30 November 2026, before any interview. They will change.</p></div>
+      <div><div class="two-by-two" id="ideaMap"></div><p class="note">Value to the doctor against effort to build, all twenty-four ideas. Top left: quick wins.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 05 PROTOTYPE -->
+<div class="divider" id="d-prototype" style="--img:url(img/div_proto.webp)">
+  <div class="dv-img" data-speed="0.72" role="img" aria-label="The back of a hand with pinned tendons, from Kaitai Shinsho, shown as a negative"></div>
+  <div class="dv-in wrap"><span class="dv-num" data-speed="1.22">05</span><div><span class="dv-jp">試作</span><h2 class="dv-t">Prototype</h2><p class="dv-l">Make it real enough to test: a storyboard, a live consultation, and the machine behind it.</p></div></div>
+  <span class="dv-cap mono">再示三圖手背: the back of the hand, Kaitai Shinsho, 1774</span>
+</div>
+<section id="prototype" class="paper2" data-title="Prototype">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">05</div>
+      <div><div class="kicker">Prototype · the storyboard</div>
+      <h2 class="sec-title">Mitate in six frames, <em>from the waiting room to the follow-up.</em></h2></div>
+    </div>
+    <div class="story" id="story" data-reveal></div>
+    <div class="sub-head" data-reveal><div class="kicker">Prototype ladder · from paper to clinic</div><h3 class="h3">Each rung answers one question before we spend on the next</h3></div>
+    <ol class="ladder" data-reveal>
+      <li class="done"><i>Done</i><b>Storyboard</b><span>Does the flow make sense? Six frames, above.</span></li>
+      <li class="done"><i>Done</i><b>Clickable consultation</b><span>Does one screen hold what a doctor needs? Section 05·a.</span></li>
+      <li class="done"><i>Done</i><b>Working core</b><span>Can it read, search and choose questions? Section 05·c, with checks in 06.</span></li>
+      <li class="next"><i>December</i><b>Wizard of Oz with doctors</b><span>Do doctors change a plan because of the next question?</span></li>
+      <li><i>2027</i><b>Pilot in clinics</b><span>Does the intake save time on a real Monday? Ethics approval first.</span></li>
+    </ol>
+    <div class="sub-head" data-reveal><div class="kicker">Wizard of Oz · what we can test before writing code</div><h3 class="h3">A person plays Mitate, with the guidelines open</h3></div>
+    <div class="woz" data-reveal>
+      <div><b>Intake</b><p>A web form in four languages asks the adaptive questions from a script. A teammate answers follow-ups by hand.</p></div>
+      <div><b>The screen</b><p>A teammate builds the doctor's one-page summary within ten minutes, from the guidelines, with a source for every line.</p></div>
+      <div><b>The doctor</b><p>A doctor or a medical student reads it on fictional cases and thinks aloud. We watch what they open, skip and doubt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 05·a DEMO -->
+<section id="demo" class="night demo-sec" data-title="Consultation">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">05·a</div>
+      <div><div class="kicker light">The prototype, live · fictional patients, scripted answers</div>
+      <h2 class="sec-title">Run a consultation. <em>You are the doctor.</em></h2>
+      <p class="stand">Choose a patient. Mitate has already talked with them and read what they brought. Pick the next question, watch the list change, then decide.</p></div>
+    </div>
+    <div class="cx-top"><div class="seg" id="cxCases" aria-label="Choose a patient"></div><label class="toggle"><input type="checkbox" id="cxFirst"> Doctor-first: write your impression before Mitate shows its list</label></div>
+    <div class="cx" id="cx">
+      <div class="cx-pt">
+        <div class="cx-h">The patient · <span id="cxLang"></span></div>
+        <div class="cx-thread" id="cxThread" aria-live="polite"></div>
+        <figure class="cx-doc" id="cxDoc"></figure>
+      </div>
+      <div class="cx-dr">
+        <div class="cx-h">The doctor's screen · <span>what Mitate hands over</span></div>
+        <div class="cx-sum" id="cxSum"></div>
+        <div class="cx-flags" id="cxFlags"></div>
+        <div id="cxDdxWrap"><ol class="cx-ddx" id="cxDdx" aria-live="polite"></ol></div>
+        <div class="cx-h">Ask next · <span>ranked by how much the answer could change the plan</span></div>
+        <div class="cx-ask" id="cxAsk"></div>
+        <div class="cx-decide" id="cxDecide"></div>
+      </div>
+      <aside class="cx-ev">
+        <div class="cx-h">Evidence · <span>cached or retrieved</span></div>
+        <ol class="cx-evlist" id="cxEv"></ol>
+        <div class="cx-h">What Mitate did</div>
+        <ol class="cx-log mono" id="cxLog"></ol>
+      </aside>
+    </div>
+    <div class="cx-foot"><button class="chip" id="cxReset">Start this patient again</button></div>
+    <p class="cx-legal">A scripted demonstration for a class pitch. The patients are invented and the weights behind the bars are illustrative, not clinical likelihood ratios. Nothing here is medical advice. <span class="tag untested">untested</span></p>
+  </div>
+</section>
+
+<!-- ================================================================ 05·b ENGINE -->
+<section id="engine" class="paper" data-title="How it thinks">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">05·b</div>
+      <div><div class="kicker">How Mitate thinks <span class="tag untested">design, untested</span></div>
+      <h2 class="sec-title">Seven steps, <em>one decision that stays human.</em></h2>
+      <p class="stand">Choose a step. Each one names the technology, what can go wrong, and the guard we put in front of it.</p></div>
+    </div>
+    <div class="pipe" id="pipe" data-reveal></div>
+    <div class="pipe-detail" id="pipeDetail" aria-live="polite"></div>
+
+    <div class="sub-head" data-reveal><div class="kicker indigo">Memory · cached, retrieved and linked</div><h3 class="h3">CAG for what every visit needs, RAG for what this visit needs</h3></div>
+    <div class="know" data-reveal>
+      <div><div class="big indigo">Cached</div><p><b>Cache-augmented generation (CAG).</b> A small, stable library is loaded into the model's working memory once. No search step, so nothing is missed by a bad search, and answers come fast.<a class="c" data-r="chan2025"></a></p>
+        <ul><li>The clinic's own protocols: dizziness, fever after travel, chest pain</li><li>Red-flag rules and notifiable diseases</li><li>Summaries of core Japanese guidelines</li></ul></div>
+      <div><div class="big indigo">Retrieved</div><p><b>Retrieval-augmented generation (RAG).</b> A large, changing library is searched for each question, and the passage is shown to the doctor.<a class="c" data-r="lewis2020"></a> In medical question answering, retrieval made several models more accurate.<a class="c" data-r="xiong2024"></a></p>
+        <ul><li>Japanese package inserts for every drug</li><li>Full guidelines and outbreak notices</li><li>Papers, for the rare case</li></ul></div>
+      <div><div class="big indigo">Linked</div><p><b>A knowledge graph</b> of symptoms, diseases and codes checks that the list covers the must-not-miss causes for this complaint, whatever the model wrote.</p>
+        <ul><li>Complaint to must-not-miss causes</li><li>Disease codes for the referral letter</li><li>Drugs to side effects that mimic disease</li></ul></div>
+    </div>
+    <div class="cag-art" id="cagArt" data-reveal></div>
+
+    <div class="sub-head" data-reveal><div class="kicker">Models</div><h3 class="h3">Open models inside the clinic by default; a stronger model only when the clinic opts in</h3></div>
+    <div class="matrix-wrap" data-reveal><table class="models">
+      <thead><tr><th>Part</th><th>Candidate</th><th>Why</th><th>Watch out for</th></tr></thead>
+      <tbody>
+        <tr><td>Reading pictures and documents</td><td>An open medical vision-language model, such as MedGemma<a class="c" data-r="medgemma"></a></td><td>Reads text and images; open weights run on a clinic computer</td><td>Correct answers can rest on wrong reasoning about images<a class="c" data-r="jin2024"></a></td></tr>
+        <tr><td>Japanese notes and questions</td><td>An open Japanese language model, such as one from LLM-jp<a class="c" data-r="llmjp"></a></td><td>Trained for Japanese; weights and data are open</td><td>Needs medical tuning and testing in Japanese</td></tr>
+        <tr><td>Hard cases, opt-in</td><td>A frontier model through a Japan-region cloud, with names removed</td><td>Strongest reasoning. In simulated consultations, research systems matched or beat primary care doctors<a class="c" data-r="tu2025"></a><a class="c" data-r="saab2026"></a></td><td>Data leaves the clinic; cost per visit</td></tr>
+        <tr><td>Red flags</td><td>Plain rules, written with doctors</td><td>Predictable and auditable</td><td>Only as good as the rule list</td></tr>
+      </tbody></table></div>
+
+    <div class="sub-head" data-reveal><div class="kicker">Guards</div><h3 class="h3">Six things Mitate does so a doctor can trust it the right amount</h3></div>
+    <ul class="guards" data-reveal>
+      <li><b>No source, no line</b><span>A suggestion without a passage behind it is dropped before the doctor sees it.</span></li>
+      <li><b>It can say “not sure”</b><span>When the evidence is thin, Mitate says so and asks a question instead.</span></li>
+      <li><b>Must-not-miss never hides</b><span>Dangerous causes stay on screen until a question or test lowers them.</span></li>
+      <li><b>Doctor-first mode</b><span>The doctor can write an impression before seeing Mitate's list, against automation bias.<a class="c" data-r="dratsch2023"></a></span></li>
+      <li><b>Order does not matter</b><span>Findings are summarised and sorted before reasoning, because order changes model answers.<a class="c" data-r="hager2024"></a></span></li>
+      <li><b>Every step is logged</b><span>What was read, cached, retrieved and suggested, for audit and for learning.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ 05·c PROOF OF CONCEPT -->
+<section id="poc" class="night lab" data-title="Proof of concept">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">05·c</div>
+      <div><div class="kicker light">Proof of concept · runs in your browser, no server, no patient data</div>
+      <h2 class="sec-title">The working core. <em>It reads, it searches, it asks.</em></h2>
+      <p class="stand">Three parts of Mitate already run as code on this page. The methods are real; the medical weights are illustrative, written for this pitch. <span class="tag untested">not clinically tested</span></p></div>
+    </div>
+
+    <div class="lab-block" data-reveal>
+      <div class="lab-h"><span class="mono">A</span><div><h3 class="h3">Read the patient's words</h3><p class="body">Finds symptom phrases in six languages, Japanese onomatopoeia included, keeps the patient's own words and gives the Japanese medical term.</p></div></div>
+      <div class="lab-grid">
+        <div><div class="seg" id="pocSamples" aria-label="Sample sentences"></div>
+          <label class="lab-label" for="pocText">What the patient wrote</label><textarea id="pocText" rows="3" spellcheck="false"></textarea>
+          <p class="marked" id="pocMarked" aria-live="polite"></p></div>
+        <div><div class="lab-label">Language · <span id="pocLang"></span></div><ul class="concepts" id="pocConcepts"></ul></div>
+      </div>
+    </div>
+
+    <div class="lab-block" data-reveal>
+      <div class="lab-h"><span class="mono">B</span><div><h3 class="h3">Search the evidence</h3><p class="body">A ranked search (BM25) over a small library in English and Japanese. The clinic pack is cached: it sits in the model's memory for every visit. The rest is retrieved for each question.</p></div></div>
+      <div class="lab-grid">
+        <div><div class="seg" id="pocQs" aria-label="Sample searches"></div>
+          <label class="lab-label" for="pocQ">Search</label><input id="pocQ" type="search" autocomplete="off">
+          <label class="toggle" style="margin-top:12px"><input type="checkbox" id="pocCache"> Cached clinic pack only (CAG)</label></div>
+        <ol class="hits" id="pocHits" aria-live="polite"></ol>
+      </div>
+    </div>
+
+    <div class="lab-block" data-reveal>
+      <div class="lab-h"><span class="mono">C</span><div><h3 class="h3">Choose the next question</h3><p class="body">Bayes' rule updates every possible cause after each answer. The next question is the one expected to remove the most uncertainty (information gain). Answer as the patient would.</p></div></div>
+      <div class="seg" id="pocCx" aria-label="Complaint"></div>
+      <div class="lab-grid wide">
+        <div><div class="lab-label">Ask next · ranked by what the answer could tell us</div><ol class="askl" id="pocAsk"></ol>
+          <div class="seg"><button class="chip" id="pocUndo">Undo last answer</button><button class="chip" id="pocReset">Start again</button></div>
+          <ol class="answered" id="pocLog"></ol></div>
+        <div><div class="lab-label">Possible causes · <span class="unsure" id="pocUnsure"><i></i></span> <span id="pocUnsureV"></span></div><ul class="causes" id="pocCauses"></ul>
+          <ul class="mflags" id="pocFlags"></ul><p class="note light" id="pocDone"></p></div>
+      </div>
+    </div>
+
+    <div class="sub-head" data-reveal><div class="kicker light">Simulation · 2,000 fictional patients per complaint, drawn from the same illustrative numbers</div><h3 class="h3">With little time, the order of the questions matters</h3></div>
+    <div class="grid2" data-reveal>
+      <figure class="simfig"><div id="simDizzy"></div><figcaption>Sudden dizziness in an older adult</figcaption></figure>
+      <figure class="simfig"><div id="simFever"></div><figcaption>Fever after a trip to Southeast Asia</figcaption></figure>
+    </div>
+    <p class="sim-take" id="simTake" data-reveal></p>
+    <p class="note light">The patients are drawn from the model's own weights, so this tests the method, not medicine. The dashed line marks two questions, about what a busy visit allows.</p>
+  </div>
+</section>
+
+<!-- ================================================================ 06 TEST -->
+<div class="divider" id="d-test" style="--img:url(img/div_test.webp)">
+  <div class="dv-img" data-speed="0.72" role="img" aria-label="Pancreas and mesentery plates from Kaitai Shinsho with red notes, shown as a negative"></div>
+  <div class="dv-in wrap"><span class="dv-num" data-speed="1.22">06</span><div><span class="dv-jp">検証</span><h2 class="dv-t">Test</h2><p class="dv-l">Check the idea against real people, the way they checked the book against the body.</p></div></div>
+  <span class="dv-cap mono">大機里爾篇圖 · 下腸膜篇圖: pancreas and mesentery, Kaitai Shinsho, 1774</span>
+</div>
+<section id="test" class="paper2" data-title="Test">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">06</div>
+      <div><div class="kicker">Test · the plan</div>
+      <h2 class="sec-title">What would prove us wrong, <em>and how fast we can find out.</em></h2>
+      <p class="stand">Fictional cases only. No real patient data until an ethics committee has approved the study.</p></div>
+    </div>
+    <div class="testcard" data-reveal>
+      <div><h5>We believe</h5><p>Clinic doctors will use a one-screen second look that shows the next best question and its evidence, if it costs them less than a minute.</p></div>
+      <div><h5>To verify</h5><p>Wizard-of-Oz sessions: five doctors or senior medical students, six fictional cases each; ten international students and older adults try the intake.</p></div>
+      <div><h5>We measure</h5><p>Minutes to a usable note; plans changed by the next question; evidence opened; trust, rated after each case.</p></div>
+      <div><h5>We are right if</h5><p>Most doctors say they would use it on a Monday, and the next question changes at least one plan in the six cases.</p></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker">Tested today · the code</div><h3 class="h3" id="checksHead">Checks on the code.</h3><p class="body">These checks show the code does what the design says. They say nothing about medicine; only the tests with people below can.</p></div>
+    <ul class="checks" id="checks" data-reveal></ul>
+    <div class="sub-head" data-reveal><div class="kicker">Test kit · System Usability Scale</div><h3 class="h3">Ten statements after each session, a score from 0 to 100</h3><p class="body">The standard usability questionnaire, scored the standard way.<a class="c" data-r="brooke1996"></a> Fill it in for a test session; nothing leaves this browser.</p></div>
+    <div class="sus-wrap" data-reveal><ol class="sus" id="sus"></ol><div class="sus-out"><span class="v" id="susScore"></span><span>SUS score · 1 = strongly disagree, 5 = strongly agree</span></div></div>
+    <div class="sub-head" data-reveal><div class="kicker">Measures</div><h3 class="h3">What we write down in every session</h3></div>
+    <ul class="measures" data-reveal>
+      <li class="h"><span>Question</span><span>How we measure</span><span>Why</span></li>
+      <li><b>Does it save time?</b><span>Minutes from the patient sitting down to a signed note, with and without the screen</span><span>The manager buys time</span></li>
+      <li><b>Does the next question matter?</b><span>How often the suggested question changes the doctor's plan</span><span>Our main bet</span></li>
+      <li><b>Do doctors check the evidence?</b><span>Evidence opened per case; what they say while reading</span><span>Trust should be earned, not given</span></li>
+      <li><b>Does it mislead?</b><span>A planted wrong suggestion in one case: is it caught?</span><span>Automation bias is real<a class="c" data-r="dratsch2023"></a></span></li>
+      <li><b>Could the patient say it?</b><span>Patients rate “I could say what I wanted”, in their language</span><span>The intake is half the product</span></li>
+    </ul>
+    <div class="kill" data-reveal>
+      <div><div class="kicker indigo">Keep going if</div><p>Doctors open the evidence, change a plan because of a question, and ask when they can try it.</p></div>
+      <div class="k"><div class="kicker accent">Change course if</div><p>The list never changes a plan: then we ship the multilingual intake and the drafted note alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ VENTURE -->
+<div class="divider" id="d-venture" style="--img:url(img/div_venture.webp)">
+  <div class="dv-img" data-speed="0.72" role="img" aria-label="The preface of Kaitai Shinsho signed by a Dutch interpreter, with seals, shown as a negative"></div>
+  <div class="dv-in wrap"><span class="dv-num" data-speed="1.22">07</span><div><span class="dv-jp">事業</span><h2 class="dv-t">The venture</h2><p class="dv-l">Who else is here, what we do better, where we are weak, and who pays.</p></div></div>
+  <span class="dv-cap mono">The preface, 1773, signed by Yoshio Kōgyū (吉雄永章), official Dutch interpreter</span>
+</div>
+<section id="competitors" class="paper" data-title="Competitors">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">07</div>
+      <div><div class="kicker">Competitors</div>
+      <h2 class="sec-title">Strong players, each with one piece. <em>Nobody holds the whole visit in Japan.</em></h2>
+      <p class="stand">Our reading of public pages on 30 November 2026. An empty circle means we could not find the feature, not that it is missing. Corrections welcome.</p></div>
+    </div>
+    <div class="matrix-wrap" data-reveal><table class="comp" id="compTable"></table></div>
+    <div class="legend" data-reveal><span><i class="dot f"></i>yes</span><span><i class="dot h"></i>partly</span><span><i class="dot"></i>not found</span><span><i class="dot g f"></i>Mitate's design goal, untested</span></div>
+    <div class="sub-head" data-reveal><div class="kicker">The map</div><h3 class="h3">Who it talks to, and how much of the visit it covers</h3></div>
+    <div class="posmap-wrap" data-reveal>
+      <div><div class="posmap" id="posMap"></div><p class="note">Indigo: built in Japan. Grey: overseas. Dashed: research systems, not products. Positions are our judgement.</p></div>
+      <div class="players" id="players"></div>
+    </div>
+  </div>
+</section>
+
+<section id="edge" class="paper2" data-title="Strengths and limits">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">08</div>
+      <div><div class="kicker">Strengths, weaknesses, limits</div>
+      <h2 class="sec-title">What we do better, <em>and what could sink us.</em></h2></div>
+    </div>
+    <div class="swot" data-reveal>
+      <div class="s"><h5>Strengths</h5><p class="note">Design goals, untested</p><ul><li>Built for the doctor, in Japanese practice: Japanese guidelines, package inserts and notifiable diseases.</li><li>The patient speaks their own language; their words stay visible.</li><li>The next best question, not only a list.</li><li>Every line carries its source.</li><li>Runs inside the clinic by default.</li></ul></div>
+      <div class="w"><h5>Weaknesses</h5><p class="note">True today</p><ul><li>No clinician on the founding team yet.</li><li>No data, no clinical evidence, no product.</li><li>No reimbursement: clinics pay from their own margin.</li><li>Small team against well-funded companies.</li></ul></div>
+      <div><h5>Opportunities</h5><ul><li>Doctors' overtime cap since April 2024.<a class="c" data-r="mhlw_work"></a></li><li>Record numbers of foreign residents.<a class="c" data-r="isa2026"></a></li><li>Open medical models that run locally.<a class="c" data-r="medgemma"></a></li><li>A standard electronic record for clinics, planned to spread from fiscal 2027.<a class="c" data-r="jmedj_ehr"></a></li></ul></div>
+      <div><h5>Threats</h5><ul><li>Ubie or an EHR vendor adds the same feature to a product clinics already use.<a class="c" data-r="ubie_ai"></a></li><li>Free tools for doctors from large companies.<a class="c" data-r="openevidence"></a></li><li>One public error ends trust; Babylon's collapse shows how fast.<a class="c" data-r="babylon"></a></li><li>Approval takes longer and costs more than planned.</li></ul></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker accent">Known limits</div><h3 class="h3">The evidence against tools like ours, and what we do about it</h3></div>
+    <div class="limits-wrap" data-reveal><table class="limits">
+      <thead><tr><th>Limit</th><th>What the evidence says</th><th>What Mitate does</th></tr></thead>
+      <tbody>
+        <tr><td>Doctors may not benefit</td><td>Physicians given a chatbot did not reason better in a randomised trial.<a class="c" data-r="goh2024"></a></td><td>Designs the hand-off: one screen, a ranked list, the next question; tested with doctors before code.</td></tr>
+        <tr><td>Plausible but wrong</td><td>Image models can pick the right answer for the wrong reasons.<a class="c" data-r="jin2024"></a> Language models ignore guidelines and depend on the order of facts.<a class="c" data-r="hager2024"></a></td><td>Sources required for every line; findings sorted before reasoning; a critic pass that tries to disprove the top answer.</td></tr>
+        <tr><td>Over-trust</td><td>When the AI suggestion was wrong, radiologists of every experience level followed it.<a class="c" data-r="dratsch2023"></a></td><td>Doctor-first mode; uncertainty shown as bars, not false decimals; a planted error in every test session.</td></tr>
+        <tr><td>Bias across languages</td><td>Japanese was a tiny share of the text behind earlier large models.<a class="c" data-r="llmjp"></a></td><td>Results reported per language; a human interpreter for high-risk cases.</td></tr>
+        <tr><td>Privacy</td><td>Medical history is special-care personal information under Japan's privacy law;<a class="c" data-r="ppc_appi"></a> clinics follow a national security guideline.<a class="c" data-r="mhlw_security"></a></td><td>Runs inside the clinic; minimum data; consent; cloud only when the clinic opts in.</td></tr>
+        <tr><td>Law and liability</td><td>The doctor diagnoses and bears the final responsibility when AI assists.<a class="c" data-r="mhlw_ai2018"></a> Diagnostic suggestions can make software a medical device.<a class="c" data-r="pmda_genai"></a></td><td>Start as a documentation and evidence tool; consult the regulator before any diagnostic claim.</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section id="premortem" class="night" data-title="Pre-mortem">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">08·b</div>
+      <div><div class="kicker light">Pre-mortem</div>
+      <h2 class="sec-title">It is December 2028 and Mitate has failed. <em>Here is why.</em></h2>
+      <p class="stand">We wrote the five most likely reasons now, so we can watch for them.</p></div>
+    </div>
+    <ol class="premortem" data-reveal>
+      <li><b>Nobody changed a plan</b>The list was accurate and ignored, like the chatbot in the trial.</li>
+      <li><b>One bad miss</b>A wrong suggestion was followed, and the story spread.</li>
+      <li><b>Clinics would not pay</b>No reimbursement, and the time saved was too small to see.</li>
+      <li><b>Approval stalled</b>Diagnostic features waited years for the regulator.</li>
+      <li><b>A giant copied it</b>An EHR vendor or Ubie bundled the feature for free.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="business" class="paper" data-title="Business">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">09</div>
+      <div><div class="kicker">Business model · for Day 3, Wed 2 December</div>
+      <h2 class="sec-title">A subscription per clinic, <em>priced against the time it saves.</em></h2></div>
+    </div>
+    <div class="bmc" data-reveal>
+      <div class="kp"><h5>Key partners</h5><ul><li>Clinic doctors as advisers</li><li>District medical associations</li><li>Electronic record vendors</li><li>Medical interpreter services</li><li>City international associations</li></ul></div>
+      <div class="ka"><h5>Key activities</h5><ul><li>Curating the guideline cache</li><li>Safety testing, per language</li><li>Regulatory work</li></ul></div>
+      <div class="kr"><h5>Key resources</h5><ul><li>The Japanese guideline cache</li><li>A test set of fictional cases</li><li>The clinic software</li></ul></div>
+      <div class="vp"><h5>Value propositions</h5><ul><li>Doctor: a second look in seconds, with sources</li><li>Patient: be understood in your own language</li><li>Clinic: shorter visits, a drafted note, fewer callbacks</li><li>City: equal access for foreign residents</li></ul></div>
+      <div class="cr"><h5>Customer relationships</h5><ul><li>Onboarding visit</li><li>A monthly safety report: what was nearly missed</li></ul></div>
+      <div class="ch"><h5>Channels</h5><ul><li>Medical associations</li><li>Record vendors' marketplaces</li><li>University clinics and word of mouth</li></ul></div>
+      <div class="cs"><h5>Customer segments</h5><ul><li>Small clinics: internal medicine, family medicine, paediatrics</li><li>Clinics with many foreign patients first</li><li>Hospital outpatient departments later</li><li>Cities paying for the language add-on</li></ul></div>
+      <div class="co"><h5>Cost structure</h5><ul><li>Clinic computers and model hosting</li><li>Clinical and regulatory staff</li><li>Curation, sales, support</li></ul></div>
+      <div class="rs"><h5>Revenue streams</h5><ul><li>Monthly subscription per clinic, in three tiers</li><li>Set-up fee for the in-clinic computer</li><li>Language add-on paid by cities</li><li>An interface for record vendors</li></ul></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker">Three tiers <span class="tag assume">prices are planning assumptions</span></div><h3 class="h3">Start with what needs no approval; add diagnosis when the regulator agrees</h3></div>
+    <div class="tiers" data-reveal>
+      <div><h5>Listen</h5><div class="price">¥20,000 a month</div><div class="reg">Documentation tool</div><ul><li>Intake in the patient's language</li><li>A drafted Japanese note</li><li>Medicine handbook reading</li></ul></div>
+      <div><h5>Second look</h5><div class="price">¥40,000 a month</div><div class="reg">Evidence tool, the doctor decides</div><ul><li>Everything in Listen</li><li>Evidence for every line</li><li>Next best question and must-not-miss list</li><li>Follow-up message in the patient's language</li></ul></div>
+      <div><h5>Diagnosis</h5><div class="price">After approval</div><div class="reg">Medical device software</div><ul><li>Ranked possibilities as an approved device</li><li>Clinic calibration reports</li><li>Hospital outpatient version</li></ul></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker">Try the numbers <span class="tag assume">assumptions, not quotes</span></div><h3 class="h3">How many clinics, at what price, make a business?</h3></div>
+    <div class="calc" data-reveal>
+      <div>
+        <label class="slider"><span>Clinics that subscribe, of 105,207 <b class="mono" id="cShareV"></b></span><input type="range" id="cShare" min="0.1" max="5" step="0.1" value="1"></label>
+        <label class="slider"><span>Average price a month <b class="mono" id="cPriceV"></b></span><input type="range" id="cPrice" min="10000" max="80000" step="1000" value="30000"></label>
+        <label class="slider"><span>Gross margin <b class="mono" id="cMarginV"></b></span><input type="range" id="cMargin" min="40" max="90" step="1" value="75"></label>
+        <label class="slider"><span>Cost to win one clinic <b class="mono" id="cCacV"></b></span><input type="range" id="cCac" min="50000" max="600000" step="10000" value="200000"></label>
+        <div class="calc-out"><div><span class="v accent" id="cArr"></span><span>revenue a year</span></div><div><span class="v" id="cClinics"></span><span>clinics</span></div><div><span class="v" id="cPayback"></span><span>to earn back the cost of winning a clinic</span></div><div><span class="v" id="cGp"></span><span>gross profit a year</span></div></div>
+        <p class="note">Clinic count: MHLW, 2024.<a class="c" data-r="mhlw_clinics"></a> Every other number is ours to change after the pilot.</p>
+      </div>
+      <div class="rings" id="rings"></div>
+    </div>
+  </div>
+</section>
+
+<section id="market" class="paper2" data-title="Market">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">10</div>
+      <div><div class="kicker">Go to market</div>
+      <h2 class="sec-title">Start where language hurts most, <em>then follow the record vendors.</em></h2></div>
+    </div>
+    <div class="gtm" data-reveal>
+      <div><i>First</i><b>Clinics near universities and factories</b><p>Western Tokyo first, where we live and study. Many patients are foreign students and workers. Pilot the intake and the note: no approval needed.</p></div>
+      <div><i>Next</i><b>Cities with many foreign residents and visitors</b><p>Cities pay for the language add-on as a public service; clinics pay for the second look.</p></div>
+      <div><i>Then</i><b>Every clinic, through its record</b><p>Plug into the electronic record vendors as the standard clinic record spreads, and add diagnosis after approval.</p></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker">Segments</div><h3 class="h3">Who uses it, who pays, and why they would</h3></div>
+    <ul class="segs" data-reveal>
+      <li class="h"><span>Segment</span><span>Job to be done</span><span>Who pays</span></li>
+      <li><b>Solo and small clinics</b><span>See more patients safely; draft the note</span><span>The clinic, monthly</span></li>
+      <li><b>Clinics with many foreign patients</b><span>Understand the history without an interpreter on site</span><span>The clinic, plus a city subsidy</span></li>
+      <li><b>Hospital outpatient and night clinics</b><span>A second look when the senior doctor is not there</span><span>The hospital, per department</span></li>
+      <li><b>Record vendors</b><span>Offer AI without building it</span><span>Revenue share</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="roadmap" class="night" data-title="Roadmap">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">11</div>
+      <div><div class="kicker light">Roadmap and rules</div>
+      <h2 class="sec-title">Earn trust in steps. <em>Ask the regulator before we claim to diagnose.</em></h2></div>
+    </div>
+    <div class="tl" data-reveal>
+      <div class="now"><span class="when">Dec 2026</span><b>Pitch and Wizard of Oz</b><p>Fictional cases with doctors and students; interviews.</p><span class="reg">No patient data</span></div>
+      <div><span class="when">2027</span><b>Listen pilot</b><p>Intake and drafted note in three clinics in western Tokyo.</p><span class="reg">Documentation tool · ethics approval</span></div>
+      <div><span class="when">2027 to 2028</span><b>Second look</b><p>Evidence, next question and must-not-miss list; the doctor decides.</p><span class="reg">Consultation with PMDA</span></div>
+      <div><span class="when">2028 to 2029</span><b>Clinical study</b><p>Does it change plans and catch misses, measured with outcomes.</p><span class="reg">Application as medical device software</span></div>
+      <div><span class="when">2029 on</span><b>Diagnosis and scale</b><p>Approved features; record vendors; hospital outpatient departments.</p><span class="reg">Post-market monitoring</span></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker light">Rules we work within</div><h3 class="h3">Japan first; the United States and Europe later</h3></div>
+    <ul class="rules" data-reveal>
+      <li><b>The doctor decides</b>When AI assists, the doctor diagnoses and bears the final responsibility (MHLW, 2018).<a class="c" data-r="mhlw_ai2018"></a></li>
+      <li><b>Software can be a medical device</b>PMDA's draft review points for generative-AI devices name language and vision-language models.<a class="c" data-r="pmda_genai"></a></li>
+      <li><b>Health data is special</b>Clinics follow MHLW's security guideline for medical information systems, version 6.0.<a class="c" data-r="mhlw_security"></a></li>
+      <li><b>Notifiable diseases</b>Some diagnoses, such as dengue, must be reported to the health centre at once.<a class="c" data-r="mhlw_dengue"></a></li>
+      <li><b>United States, later</b>FDA's revised guidance sets when clinical decision support is not a device.<a class="c" data-r="fda_cds"></a></li>
+      <li><b>Europe, later</b>AI in medical devices counts as high-risk under the EU AI Act.<a class="c" data-r="eu_aiact"></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="team" class="paper" data-title="Team and ask">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">12</div>
+      <div><div class="kicker">Team and ask</div>
+      <h2 class="sec-title">Four roles, <em>one missing: a clinician.</em></h2>
+      <p class="stand">Type the team's names; the pitch deck picks them up. They are kept in this browser only.</p></div>
+    </div>
+    <div class="team" id="team" data-reveal>
+      <div><i>AI and data</i><input id="tm0" aria-label="Name for AI and data" placeholder="Name" value="Julian Evan Chrisnanto"><span>Models, evidence pipeline, the demo</span></div>
+      <div><i>Design and research</i><input id="tm1" aria-label="Name for design and research" placeholder="Name"><span>Interviews, the screen, the tests</span></div>
+      <div><i>Business</i><input id="tm2" aria-label="Name for business" placeholder="Name"><span>Clinics, pricing, partners</span></div>
+      <div><i>Clinical lead</i><input id="tm3" aria-label="Name for clinical lead" placeholder="We are looking"><span>Safety, cases, the regulator</span></div>
+    </div>
+    <div class="sub-head" data-reveal><div class="kicker accent">Our ask</div><h3 class="h3">Help us test before we build</h3></div>
+    <div class="ask" data-reveal>
+      <div><b>Five</b><p>clinic doctors or senior medical students for one hour each, on fictional cases.</p></div>
+      <div><b>Ten</b><p>people who were once lost for words at a Japanese clinic, to try the intake.</p></div>
+      <div><b>One</b><p>clinical mentor who will tell us when we are wrong.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 13 PITCH -->
+<section id="pitch" class="night pitch" data-title="Pitch">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">13</div>
+      <div><div class="kicker light">The pitch deck · Day 4, Wed 9 December, Koganei</div>
+      <h2 class="sec-title" id="deckTitle">The pitch. <em>One story.</em></h2>
+      <p class="stand">Arrow keys or click to move; F for full screen. Shared elements glide between slides.</p></div>
+    </div>
+    <div class="deck-wrap">
+      <div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="slide deck"><div class="deck-stage" id="deckStage"></div></div>
+      <div class="deck-prog"><i id="deckProg"></i></div>
+      <div class="deck-ctl"><button class="chip" id="deckPrev">Previous</button><button class="chip" id="deckNext">Next</button><span class="mono" id="deckCount"></span><span class="deck-sp"></span><a class="chip" data-dl="pdf">Download PDF</a><a class="chip" data-dl="pptx">Download PowerPoint</a><button class="chip" id="deckMotion" aria-pressed="true">Motion on</button><button class="chip" id="deckFull">Present</button></div>
+      <div class="deck-thumbs" id="deckThumbs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ LIVE -->
+<section id="live" class="night live-sec" data-title="Live">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">14</div>
+      <div><div class="kicker light">Take it with you</div>
+      <h2 class="sec-title">Open it on your phone. <em>Take the deck home.</em></h2></div>
+    </div>
+    <div class="live" data-reveal>
+      <div class="live-qr" id="liveQr" role="img" aria-label="QR code for the live site"></div>
+      <div><div class="kicker light">Live site</div><p class="live-url"><a id="liveUrl" target="_blank" rel="noopener"></a></p>
+        <p class="body">Scan the code or open the link: the consultation, the working core and the deck run on any phone.</p>
+        <div class="seg"><a class="btn solid" data-dl="pdf">Download the deck as PDF</a><a class="btn ghost" data-dl="pptx">Download as PowerPoint</a></div>
+        <p class="note light">The PowerPoint uses Cambria and Calibri, which come with Office; the PDF keeps the site's fonts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ SOURCES -->
+<section id="sources" class="paper" data-title="Sources">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">—</div>
+      <div><div class="kicker">Sources</div>
+      <h2 class="sec-title">Every claim on this page, <em>traced.</em></h2>
+      <p class="stand">Journal articles checked against Crossref on 30 November 2026; web pages read the same week. Numbered in order of first use.</p></div>
+    </div>
+    <ol class="refs" id="refList"></ol>
+    <div class="colophon">
+      <div><b>Labels.</b> <span class="tag assume">assumed</span> marks what we guess until an interview confirms it. <span class="tag untested">untested</span> marks what a technology might do that nobody has tested for Mitate.</div>
+      <div><b>Pictures.</b> Plates from Kaitai Shinsho (1774), drawn by Odano Naotake. Public domain scans via Wikimedia Commons: Chiikigakusaga kaitaishinsho1, pages 0007, 0024, 0028, 0029, 0032, 0033, 0034; KaitaiShinsho-Frontispiece; Kaitai shinsyo01.</div>
+      <div><b>Made for</b> Entrepreneurship Advanced 2026, Tokyo University of Agriculture and Technology. Fictional patients only; no personal health data was used.</div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<!--DATA-->
+<!--SCRIPTS-->
+</body>
+</html>
