@@ -630,9 +630,8 @@ table.limits td:first-child { color: var(--ink); font-weight: 500; width: 22%; }
 .team > div { padding: 20px 20px 10px 0; display: grid; gap: 8px; align-content: start; }
 .team > div + div { padding-left: 20px; border-left: 1px solid var(--hair); }
 .team i { font: normal 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-.team input { width: 100%; border: 0; border-bottom: 1px solid var(--hair); background: transparent; padding: 6px 0; font: 400 26px/1.1 var(--serif); color: var(--ink); }
-.team input::placeholder { color: #b9b2a6; }
-.team input:focus { outline: none; border-bottom-color: var(--accent); }
+.team b { border-bottom: 1px solid var(--hair); padding: 6px 0; font: 400 26px/1.1 var(--serif); color: var(--ink); text-wrap: balance; }
+.team b:empty::before { content: "We are looking"; color: #b9b2a6; }
 .team span { font-size: 14px; color: var(--ink2); line-height: 1.45; }
 .ask { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--accent); margin-top: 22px; }
 .ask > div { padding: 22px 22px 8px 0; }

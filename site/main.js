@@ -202,14 +202,6 @@
     window.MITATE.refNo = k => order.indexOf(k) + 1;
   })();
 
-  // ---------------------------------------------------------------- team names: kept in this browser, read by the deck
-  (function team() {
-    const KEY = "mitate:team";
-    let saved = null; try { saved = JSON.parse(store.get(KEY) || "null"); } catch (e) { saved = null; }
-    const inputs = [0, 1, 2, 3].map(i => $("tm" + i));
-    if (Array.isArray(saved)) inputs.forEach((el, i) => { if (typeof saved[i] === "string") el.value = saved[i]; });
-    const publish = () => { const names = inputs.map(el => el.value.trim()); store.set(KEY, JSON.stringify(names)); window.MITATE.team = names; document.dispatchEvent(new CustomEvent("mitate-team")); };
-    inputs.forEach(el => el.addEventListener("input", publish));
-    window.MITATE.team = inputs.map(el => el.value.trim());
-  })();
+  // ---------------------------------------------------------------- team names: written once in index.html (#team .tm), read by the deck
+  window.MITATE.team = [...document.querySelectorAll("#team .tm")].map(b => b.textContent.trim());
 })();

@@ -314,7 +314,7 @@
     $("slNames").textContent = nm.length ? nm.join(" · ") : "Team Mitate";
     $("slTeam").innerHTML = ROLES.map((r, i) => `<div><i>${r}</i><b>${esc(names[i] || (i === 3 ? "We are looking" : "—"))}</b><span>${["Models, evidence, the demo", "Interviews, the screen, tests", "Clinics, pricing, partners", "Safety, cases, the regulator"][i]}</span></div>`).join("");
   }
-  team(); document.addEventListener("mitate-team", team);
+  team();
 
   // entrances: content rises in reading order; curves draw, dots pop; what morphs is left to the morph
   const SEQ = ".sl-lede, .sl-sub, .sl-facts li, .sl-pic, .sl-people > div, .sl-verbs > div, .sl-words span, .sl-list li, .sl-team > div, .sl-ask > div, .sl-thanks, .sl-take, .sl-in, .sl-jp";
