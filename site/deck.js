@@ -252,7 +252,16 @@
     <div class="sl-pic sl-in" style="margin-top:40px">${timeline()}</div>
     <p class="sl-take" style="font-size:26px">In Japan the doctor diagnoses and carries the final responsibility. <em>Mitate is built around that rule.</em></p>
     ${foot("Sources: MHLW 2018 notice; PMDA 2026 draft review points")}`]);
-  SL.push(["Team and ask", "s-paper", `${head("15 · Team and ask")}
+  SL.push(["What we test first", "s-paper2", `${head("15 · What we test first")}
+    <h2 data-m="t">Every box is a hypothesis. <em>The riskiest: one question changes the plan.</em></h2>
+    <div class="sl-people">
+      <div><div class="ini">T</div><b>Team</b><q>A clinician must join before any pilot.</q><span>We ask the doctors in our tests to advise us an hour a month.</span></div>
+      <div class="pri"><div class="ini">P</div><b>Product · the riskiest</b><q>The next question changes the doctor's plan.</q><span>Five doctors, six fictional cases each. If not, we ship the intake and the note alone.</span></div>
+      <div><div class="ini">D</div><b>Distribution</b><q>Clinics buy through someone they already trust.</q><span>We ask five clinics near campus who sold them their software.</span></div>
+    </div>
+    <p class="sl-take">A result that misses is the material for the next hypothesis. <em>We decide by 16 December.</em></p>
+    ${foot("Team, product and distribution hypotheses, side by side · each tested by 16 December · the canvas is in section 09")}`]);
+  SL.push(["Team and ask", "s-paper", `${head("16 · Team and ask")}
     <h2 data-m="t">Help us test <em>before we build.</em></h2>
     <div class="sl-team" id="slTeam"></div>
     <div class="sl-ask">
@@ -290,6 +299,7 @@
     "Business model": "Clinics subscribe monthly. Cities pay for the language add-on. We start with a documentation tool that needs no approval and add diagnosis only after the regulator agrees.",
     "Market": "Japan has about a hundred thousand general clinics. One clinic in a hundred at a planning price of thirty thousand yen a month is about three hundred eighty million yen a year. We start in western Tokyo, near universities and factories.",
     "Roadmap": "We earn trust in steps: Wizard of Oz this month, a documentation pilot in 2027, then a clinical study and an application as medical device software.",
+    "What we test first": "Every box on our canvas is a hypothesis, so we wrote the riskiest three side by side. Team: a clinician must join before any pilot. Product, the riskiest of all: the next question changes the doctor's plan. We test it with five doctors on six fictional cases; if no plan changes, we ship the intake and the note alone. Distribution: clinics buy through someone they already trust, so we ask clinics near campus who sold them their software.",
     "Team and ask": "We ask for five doctors or senior medical students for one hour each, ten people who were once lost for words at a clinic, and one clinical mentor. Thank you.",
     "Try it live": "Scan the code to try the consultation and the working core on your phone. The deck is there too, as PDF and PowerPoint."
   };

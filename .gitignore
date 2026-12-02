@@ -13,3 +13,5 @@ node_modules/
 # built files: the page is assembled at run time; the deck lives in static/
 dist/
 Evan) *
+# the plan PDF is served from static/; plan/ keeps its sources
+plan/*.pdf

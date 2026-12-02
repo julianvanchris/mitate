@@ -133,7 +133,7 @@
   }
 
   // ---------------------------------------------------------------- downloads and the live link
-  const FILES = { pdf: ["Mitate_Pitch.pdf", "application/pdf"], pptx: ["Mitate_Pitch.pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"] };
+  const FILES = { pdf: ["Mitate_Pitch.pdf", "application/pdf"], plan: ["Mitate_Business_Plan.pdf", "application/pdf"], pptx: ["Mitate_Pitch.pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"] };
   let parent = ""; try { parent = window.parent.location.href; } catch (e) { parent = ""; }
   const onStreamlit = /streamlit\.app|localhost:85\d\d|127\.0\.0\.1:85\d\d/.test(parent || location.href);
   document.querySelectorAll("[data-dl]").forEach(a => {

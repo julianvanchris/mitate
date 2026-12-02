@@ -1,0 +1,189 @@
+% Mitate: Business Model Canvas (in-class Assignment 2, Day 3, Wed 2 Dec 2026) and the business plan, quick view
+% (draft due 16:00 the same day). Two pages, A4 landscape.
+% Editorial document design (_Design_Template/DESIGN_PROMPT.md): XCharter body, TeX Gyre Heros labels, hairline rules,
+% hierarchy from type. Japanese: IPAex Mincho through CJKutf8.
+% Colour meaning: accent (terracotta) = the riskiest hypotheses, tested first; indigo = hypotheses and assumed numbers.
+% Numbers: never typed here. python plan_numbers.py writes numbers.tex with asserts (sources: ../site/data.js).
+% Build: python plan_numbers.py; pdflatex mitate_plan.tex (twice); copy the PDF to ../static/Mitate_Business_Plan.pdf.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}
+\usepackage[xcharter]{newtxmath}
+\usepackage{tgheros}
+\renewcommand{\sfdefault}{qhv}
+\usepackage[varqu]{inconsolata}
+\usepackage[protrusion=true,expansion=false,tracking=true]{microtype}
+\usepackage[a4paper,landscape,left=12mm,right=12mm,top=13mm,bottom=9mm,headsep=4mm,headheight=9pt,footskip=0mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1F1D1A}\definecolor{grey}{HTML}{6E6A63}\definecolor{faint}{HTML}{A9A398}
+\definecolor{hair}{HTML}{D6D0C5}\definecolor{paper}{HTML}{F7F5F0}
+\definecolor{accent}{HTML}{B4532A}\definecolor{indigo}{HTML}{2E4A6E}
+\pagecolor{paper}\color{ink}
+\usepackage{CJKutf8}
+\newcommand{\jp}[1]{\begin{CJK}{UTF8}{ipxm}#1\end{CJK}}
+\usepackage{tikz}
+\usepackage{booktabs,tabularx,array,colortbl}
+\arrayrulecolor{faint}
+\setlength{\heavyrulewidth}{0.4pt}\setlength{\lightrulewidth}{0.4pt}
+\usepackage{enumitem}
+\setlist{nosep}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\runhead}[1]{{\sffamily\fontsize{6.6}{8}\selectfont\color{grey}\textls[90]{#1}}}
+\lhead{\runhead{ENTREPRENEURSHIP ADVANCED 2026 \textperiodcentered{} TOKYO UNIVERSITY OF AGRICULTURE AND TECHNOLOGY}}
+\rhead{\runhead{TEAM MITATE \textperiodcentered{} DAY 3, 2 DECEMBER 2026 \textperiodcentered{} \thepage{} / 2}}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\input{numbers.tex}
+
+% ---------------------------------------------------------------- pieces
+\newcommand{\body}{\fontsize{8.2}{9.9}\selectfont}
+\newcommand{\canvasfont}{\body\hyphenpenalty=10000 \exhyphenpenalty=10000 }   % narrow canvas cells: no hyphens
+\newcommand{\kicker}[1]{{\sffamily\bfseries\fontsize{6.6}{8}\selectfont\color{accent}\textls[90]{#1}}}
+\newcommand{\greykicker}[1]{{\sffamily\bfseries\fontsize{6.6}{8}\selectfont\color{grey}\textls[90]{#1}}}
+\newcommand{\cellhead}[2]{{\sffamily\bfseries\fontsize{8.5}{10}\selectfont{\color{faint}#1}\enspace #2}\par\vspace{2.4pt}}
+\newenvironment{its}{\begin{itemize}[leftmargin=2.5mm,labelsep=1.2mm,label={\color{faint}\textbullet},itemsep=1.3pt,topsep=0pt]}{\end{itemize}}
+\newcommand{\tagline}[2]{{\sffamily\bfseries\fontsize{5.8}{7}\selectfont\color{#1}\textls[80]{#2}}}
+\newcommand{\hyp}[1]{\par\vspace{3.4pt}\tagline{indigo}{HYPOTHESIS}\par\vspace{0.6pt}{\color{indigo}\itshape #1\par}}
+\newcommand{\risk}[2]{\par\vspace{3.4pt}\tagline{accent}{RISKIEST \textperiodcentered{} #1}\par\vspace{0.6pt}{\color{accent}\itshape #2\par}}
+\newcommand{\as}[1]{{\color{indigo}#1}}                       % an assumed number
+\newcommand{\rf}[1]{{\sffamily\bfseries\fontsize{6.4}{7}\selectfont\color{grey}[#1]}}
+\newcommand{\lab}[2][ink]{{\leavevmode\sffamily\bfseries\fontsize{7.6}{9}\selectfont\color{#1}#2}}
+\newcommand{\rlab}[1]{{\leavevmode\sffamily\fontsize{7.4}{9}\selectfont\color{grey}#1}}
+\newcommand{\hairline}{\par\vspace{4pt}{\color{faint}\hrule height 0.4pt}\vspace{5pt}}
+\newlength{\qw}\AtBeginDocument{\setlength{\qw}{0.2355\textwidth}}   % \linewidth is the portrait default until \begin{document}
+\newcommand{\qbody}{\fontsize{9.1}{11.2}\selectfont}
+\newcommand{\qcell}[3]{\begin{minipage}[t]{\qw}\raggedright{\sffamily\bfseries\fontsize{9.2}{11}\selectfont{\color{faint}#1}\enspace #2}\par\vspace{2.6pt}{\qbody #3\par}\end{minipage}}
+\newcommand{\bignum}[2]{\begin{minipage}[t]{\qw}\raggedright\leavevmode{\sffamily\bfseries\fontsize{21}{23}\selectfont #1}\par\vspace{2pt}{\fontsize{8.4}{10}\selectfont\color{grey}#2\par}\end{minipage}}
+
+\begin{document}
+% ================================================================ PAGE 1: THE CANVAS
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Mitate\enspace\jp{見立て}\enspace{\color{grey}\mdseries Business Model Canvas}\par}
+\vspace{3pt}
+{\itshape\fontsize{10.6}{13}\selectfont A second look for clinic doctors in Japan. The patient speaks in their own language, every line carries its source, and the doctor decides.\par}
+\vspace{3pt}
+{\sffamily\fontsize{7.6}{9}\selectfont\color{grey}In-class Assignment 2 \textperiodcentered{} Julian Evan Chrisnanto, AI and data \textperiodcentered{} Krit Sanguannapaporn, design and research \textperiodcentered{} Andre Ferreira Henriques de Souza, business \textperiodcentered{} clinical lead: open\par}
+\vspace{6pt}
+
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=north west,inner sep=0pt,align=left,text width=50.2mm,font=\canvasfont}]
+  \useasboundingbox (0,1) rectangle (273,-102);   % exactly the text width: the rule ends would add half a line width
+  % frame: rules only, no boxes
+  \draw[ink,line width=0.5pt] (0,0) -- (273,0);
+  \draw[ink,line width=0.5pt] (0,-101) -- (273,-101);
+  \draw[faint,line width=0.4pt] (54.6,0) -- (54.6,-74) (109.2,0) -- (109.2,-74) (163.8,0) -- (163.8,-74) (218.4,0) -- (218.4,-74);
+  \draw[faint,line width=0.4pt] (54.6,-37) -- (109.2,-37) (163.8,-37) -- (218.4,-37);
+  \draw[faint,line width=0.4pt] (0,-74) -- (273,-74) (136.5,-74) -- (136.5,-101);
+
+  \node at (0,-2.4) {\cellhead{8}{Key partners}\begin{its}
+    \item Clinic doctors as advisers
+    \item District medical associations
+    \item Electronic record vendors
+    \item Medical interpreter services
+    \item City international associations
+  \end{its}\hyp{A medical association will introduce us to its clinics.}};
+
+  \node at (57,-2.4) {\cellhead{7}{Key activities}\begin{its}
+    \item Curating guidelines and drug labels
+    \item Safety tests, language by language
+    \item Regulatory work with PMDA
+  \end{its}\hyp{A small team keeps the guideline cache current.}};
+
+  \node at (57,-39.4) {\cellhead{6}{Key resources}\begin{its}
+    \item The Japanese guideline cache
+    \item A test set of fictional cases
+    \item In-clinic software on open models
+  \end{its}\hyp{Open models run well on one clinic computer.}};
+
+  \node at (111.6,-2.4) {\cellhead{2}{Value propositions}\begin{its}
+    \item \textbf{Doctor:} a second look in seconds, a source on every line, and the next best question
+    \item \textbf{Patient:} be understood in your own language
+    \item \textbf{Clinic:} shorter visits, a drafted note, fewer callbacks
+    \item \textbf{City:} equal access to care for foreign residents
+  \end{its}\risk{PRODUCT}{The next best question changes the doctor's plan.}};
+
+  \node at (166.2,-2.4) {\cellhead{4}{Customer relationships}\begin{its}
+    \item An onboarding visit in the clinic
+    \item A monthly safety report: what was nearly missed
+    \item Doctor advisers who shape the product
+  \end{its}\hyp{The safety report keeps clinics subscribed.}};
+
+  \node at (166.2,-39.4) {\cellhead{3}{Channels}\begin{its}
+    \item District medical associations
+    \item Record vendors' marketplaces
+    \item Clinics near universities; doctors' word of mouth
+  \end{its}\risk{DISTRIBUTION}{Clinics buy through someone they already trust.}};
+
+  \node at (220.8,-2.4) {\cellhead{1}{Customer segments}\begin{its}
+    \item Small clinics: internal medicine, family medicine, paediatrics
+    \item First: clinics with many foreign patients, in western Tokyo
+    \item Later: hospital outpatient and night clinics
+    \item Cities that pay for the language add-on
+  \end{its}\hyp{Clinics with many foreign patients feel the pain most.}};
+
+  \node[text width=131.7mm] at (0,-76.4) {\cellhead{9}{Cost structure}Clinic computers and model hosting \textperiodcentered{} clinical and regulatory staff \textperiodcentered{} curation of guidelines \textperiodcentered{} sales and support\hyp{Gross margin \as{\Margin}; a team costing \as{\TeamCost} a year breaks even at \as{\Breakeven} clinics, \as{\BreakevenShare} of Japan's \Clinics{} general clinics.}};
+
+  \node[text width=131.7mm] at (138.9,-76.4) {\cellhead{5}{Revenue streams}Subscription per clinic: Listen \as{\Listen} and Second look \as{\Second} a month \textperiodcentered{} set-up fee for the in-clinic computer \textperiodcentered{} language add-on paid by cities \textperiodcentered{} revenue share with record vendors\hyp{Clinics pay from their own margin: there is no reimbursement.}};
+\end{tikzpicture}
+
+\vspace{9pt}
+\kicker{EVERY BOX IS A HYPOTHESIS}\enspace\greykicker{THE RISKIEST THREE, SIDE BY SIDE, AND HOW WE TEST THEM BY 16 DECEMBER}\par
+\vspace{3pt}
+{\body
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{25mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \lab{Team} & \lab[accent]{Product \textperiodcentered{} the riskiest of all} & \lab{Distribution}\\
+\midrule
+\rlab{We believe} & Three of us can test the idea now, but a clinician must join before any pilot with patients. & {\leavevmode\color{accent}The next best question changes the doctor's plan in at least one of six fictional cases.} & Clinics buy through someone they already trust: their medical association or their record vendor.\\
+\rlab{We test it} & Ask the doctors in our test sessions, and two clinics near campus, whether one would advise us for an hour a month. & Wizard of Oz: five doctors or senior medical students, six fictional cases each, one planted wrong suggestion. & Talk to five clinic doctors or managers in Fuchu and Koganei: who sold them their last software? Would they pay \as{\Listen} a month?\\
+\rlab{We are wrong if} & Nobody will. & The list never changes a plan. & Nobody names a route we can reach, or nobody would pay.\\
+\rlab{Then we} & Hold the pilot and find a clinical mentor first. & Ship the multilingual intake and the drafted note alone. & Start with cities and the language add-on.\\
+\bottomrule
+\end{tabularx}\par}
+
+\vfill
+{\sffamily\fontsize{6.5}{8}\selectfont\color{grey}Canvas after Osterwalder and Pigneur, \textit{Business Model Generation} (Wiley, 2010); boxes numbered in the order they are filled, from the customer. Each box holds a hypothesis until an interview or a test confirms it. Indigo: hypotheses and planning assumptions. Terracotta: the riskiest, tested first. Fictional patients only.\par}
+
+\newpage
+% ================================================================ PAGE 2: THE BUSINESS PLAN, QUICK VIEW
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Mitate\enspace\jp{見立て}\enspace{\color{grey}\mdseries Business plan, quick view}\par}
+\vspace{3pt}
+{\itshape\fontsize{10.6}{13}\selectfont Draft for Day 3, 2 December 2026. Sourced numbers carry a reference; numbers in indigo are planning assumptions we will replace with what the tests show.\par}
+\vspace{8pt}
+
+\noindent\bignum{\Clinics}{general clinics in Japan in 2024; 94.9\,\% have no beds \rf{1}}\hfill
+\bignum{\Foreign}{foreign residents at the end of 2025, a record \rf{2}}\hfill
+\bignum{4 in 5}{missed diagnoses in primary care began in the visit itself \rf{3}}\hfill
+\bignum{\as{\SOM}}{a year if \as{\TargetShare} of clinics pay \as{\Price} a month}\par
+\hairline
+
+\noindent\qcell{01}{Mitate in one sentence}{A second look for clinic doctors in Japan. It listens to the patient in their own language, then shows the doctor what it could be, what must not be missed, the next best question and the evidence. The doctor decides; Mitate drafts the note.}\hfill
+\qcell{02}{Problem}{Diagnosis fails quietly, mostly in the conversation: four in five missed diagnoses in primary care began in the visit itself \rf{3}. In Japan about half of malpractice claims against internists concern diagnosis \rf{4}. A patient who says \jp{グルグル} in a second language is easy to misread.}\hfill
+\qcell{03}{Why now}{Since April 2024 most doctors' overtime is capped at 960 hours a year \rf{5}. Foreign residents reached \Foreign{} at the end of 2025 \rf{2}. Open medical models now run on one computer \rf{6}, and the regulator has drafted review points for generative-AI devices \rf{7}.}\hfill
+\qcell{04}{Solution}{One screen: intake in the patient's language, a drafted Japanese note, possibilities each with its source, and the next question. It runs inside the clinic. A working core already runs in the browser: it reads six languages, searches the evidence and picks the next question. Its clinical value is untested.}\par
+\hairline
+
+\noindent\qcell{05}{Customers}{Users: clinic doctors, often working alone. Payers: the clinic, monthly; cities pay for the language add-on. Japan has \Clinics{} general clinics, almost all without beds \rf{1}. First: clinics in western Tokyo that see many international students and workers.}\hfill
+\qcell{06}{Market}{{\renewcommand{\arraystretch}{1.2}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+ & {\color{grey}clinics} & {\color{grey}a year}\\
+All general clinics & \Clinics & \as{\TAM}\\
+Our specialties, \as{\SpecShare} & \as{\SpecClinics} & \as{\SAM}\\
+Our target, \as{\TargetShare} & \as{\TargetClinics} & \as{\SOM}\\
+\end{tabular*}}\par\vspace{2pt}{\color{grey}At \as{\Price} a month per clinic. Clinic count \rf{1}; the shares and the price are ours.}}\hfill
+\qcell{07}{Business model}{A subscription per clinic in three tiers. \textbf{Listen}, \as{\Listen} a month: intake and a drafted note, a documentation tool that needs no approval. \textbf{Second look}, \as{\Second}: evidence and the next question; the doctor decides. \textbf{Diagnosis}: after approval. Also a set-up fee, the cities' language add-on and a revenue share with record vendors.}\hfill
+\qcell{08}{Competition and edge}{Ubie leads AI intake in Japan, in \Ubie{} institutions \rf{8}. Approved imaging AI reads one kind of picture; clinician tools from the United States follow US practice. Our edge is a design goal, untested: the whole visit, Japanese practice, the patient's language, the next question, a source on every line, inside the clinic.}\par
+\hairline
+
+\noindent\qcell{09}{Go to market}{First: clinics near universities and factories in western Tokyo, with the Listen pilot, which needs no approval. Next: cities with many foreign residents buy the language add-on. Then: every clinic through its record vendor, as the standard clinic record spreads from fiscal 2027 \rf{9}.}\hfill
+\qcell{10}{Team}{Julian Evan Chrisnanto, AI and data. Krit Sanguannapaporn, design and research. Andre Ferreira Henriques de Souza, business. Open: a clinical lead for safety, cases and the regulator. The roles are a hypothesis too: we test whether a clinician must join before the pilot.}\hfill
+\qcell{11}{Milestones}{\textbf{Dec 2026} Wizard-of-Oz tests on fictional cases. \textbf{2027} Listen pilot in three clinics, with ethics approval. \textbf{2027--28} Second look; consult PMDA. \textbf{2028--29} Clinical study. \textbf{From 2029} Diagnosis as approved device software; the doctor still decides \rf{10}.}\hfill
+\qcell{12}{Money}{At \as{\Price} a month and a \as{\Margin} gross margin, each clinic brings \as{\GPclinic} a year. Winning a clinic for \as{\CAC} is earned back in \as{\Payback}. A team costing \as{\TeamCost} a year breaks even at \as{\Breakeven} clinics. First money: grants for the 2027 pilot, sized after the December tests.}\par
+\hairline
+
+{\qbody\kicker{DECISIONS SO FAR}\enspace Made before all the facts are in: start as a documentation tool; run inside the clinic, with the cloud only when a clinic opts in; begin where language hurts most. \kicker{TEST FIRST}\enspace The riskiest hypothesis, page 1: does one question change a doctor's plan?\par}
+
+\vfill
+{\sffamily\fontsize{6.1}{7.6}\selectfont\color{grey}\textbf{Sources} \rf{1} MHLW (2025). \jp{令和6(2024)年医療施設（動態）調査・病院報告の概況}. \rf{2} Immigration Services Agency of Japan (27 Mar 2026). \jp{令和7年末現在における在留外国人数について}. \rf{3} Singh H, Giardina TD, Meyer AND, et al. (2013). Types and origins of diagnostic errors in primary care settings. \textit{JAMA Internal Medicine} 173(6):418--425. doi:10.1001/jamainternmed.2013.2777. \rf{4} Watari T (2021). Malpractice claims of internal medicine involving diagnostic and system errors in Japan. \textit{Internal Medicine} 60(18):2919--2925. doi:10.2169/internalmedicine.6652-20. \rf{5} MHLW. \jp{医師の時間外労働規制について}. \rf{6} Sellergren A, et al. (2025). MedGemma technical report. arXiv:2507.05201. \rf{7} PMDA (14 Sep 2026). \jp{生成AIを活用した医療機器の審査ポイント}, draft. \rf{8} Ubie Inc. \jp{ユビーAI問診}, product page, read 30 Nov 2026. \rf{9} Ueno T (2026). \jp{標準型電子カルテ}. Japan Medical Journal, read 30 Nov 2026. \rf{10} MHLW (19 Dec 2018). \jp{医政医発1219第1号}. Full list with links: mitate-clinic.streamlit.app, Sources.\par}
+\end{document}
