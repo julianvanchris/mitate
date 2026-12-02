@@ -317,14 +317,10 @@
   thumbs.innerHTML = SL.map(([t], i) => `<button data-i="${i}" title="${t}">${String(i + 1).padStart(2, "0")}</button>`).join("");
   thumbs.style.setProperty("--n", N);
   deck.setAttribute("aria-label", `Pitch deck, ${N} slides`);
-  const ROLES = ["AI and data", "Design and research", "Business", "Clinical lead"];
-  function team() {
-    const names = (D.team || []).map(n => (n || "").trim());
-    const nm = names.filter(Boolean);
-    $("slNames").textContent = nm.length ? nm.join(" · ") : "Team Mitate";
-    $("slTeam").innerHTML = ROLES.map((r, i) => `<div><i>${r}</i><b>${esc(names[i] || (i === 3 ? "We are looking" : "—"))}</b><span>${["Models, evidence, the demo", "Interviews, the screen, tests", "Clinics, pricing, partners", "Safety, cases, the regulator"][i]}</span></div>`).join("");
-  }
-  team();
+  // the team slide reads the site's team cards (#team): role, name and work are written once, in index.html
+  const TEAM = [...document.querySelectorAll("#team .team > div")].map(d => ["i", ".tm", "span"].map(s => d.querySelector(s).textContent.trim()));
+  $("slNames").textContent = TEAM.map(t => t[1]).filter(Boolean).join(" · ") || "Team Mitate";
+  $("slTeam").innerHTML = TEAM.map(([r, n, w]) => `<div><i>${esc(r)}</i><b>${esc(n || "We are looking")}</b><span>${esc(w)}</span></div>`).join("");
 
   // entrances: content rises in reading order; curves draw, dots pop; what morphs is left to the morph
   const SEQ = ".sl-lede, .sl-sub, .sl-facts li, .sl-pic, .sl-people > div, .sl-verbs > div, .sl-words span, .sl-list li, .sl-team > div, .sl-ask > div, .sl-thanks, .sl-take, .sl-in, .sl-jp";

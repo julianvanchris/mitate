@@ -201,7 +201,4 @@
     $("refList").innerHTML = order.map((k, i) => { const r = D.REFS[k]; return `<li id="ref-${k}"><i>[${i + 1}]</i>${A.esc(r[1])} <a href="${r[2]}" target="_blank" rel="noopener">${A.esc(r[2].replace(/^https?:\/\//, ""))}</a></li>`; }).join("");
     window.MITATE.refNo = k => order.indexOf(k) + 1;
   })();
-
-  // ---------------------------------------------------------------- team names: written once in index.html (#team .tm), read by the deck
-  window.MITATE.team = [...document.querySelectorAll("#team .tm")].map(b => b.textContent.trim());
 })();
