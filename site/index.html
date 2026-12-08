@@ -20,7 +20,7 @@
 <header class="topbar">
   <a href="#hero" class="brand"><span class="brand-lens"></span>Mitate <span class="jp">見立て</span></a>
   <nav class="topnav" aria-label="Sections">
-    <a href="#problem">Problem</a><a href="#empathize">Empathize</a><a href="#define">Define</a><a href="#ideate">Ideate</a><a href="#demo">Prototype</a><a href="#test">Test</a><a href="#competitors">Competitors</a><a href="#business">Business</a><a href="#plan">Plan</a><a href="#pitch">Pitch</a>
+    <a href="#problem">Problem</a><a href="#empathize">Empathize</a><a href="#define">Define</a><a href="#ideate">Ideate</a><a href="#demo">Prototype</a><a href="#test">Test</a><a href="#competitors">Competitors</a><a href="#business">Business</a><a href="#bizplan">Business plan</a><a href="#pitch">Pitch</a>
   </nav>
   <button class="present-btn" id="motionBtn" aria-pressed="true" title="Smooth scrolling and parallax">Motion on</button>
   <button class="present-btn" id="presentBtn" title="Presentation mode: arrow keys move section by section (P)">Present</button>
@@ -39,6 +39,7 @@
       <a href="#demo" class="btn solid">Run a consultation</a>
       <a href="#empathize" class="btn ghost">Design thinking</a>
       <a href="#pitch" class="btn ghost">The pitch</a>
+      <a href="#bizplan" class="btn ghost">The business plan</a>
     </div>
   </div>
   <div class="hero-meta wrap">
@@ -646,7 +647,7 @@
       <div><div class="kicker">Business plan · quick view · draft for Day 3</div>
       <h2 class="sec-title">The plan on one page. <em>Twelve answers, and what we test first.</em></h2>
       <p class="stand">Sourced numbers carry a reference. Numbers marked <span class="tag assume">assumed</span> are planning assumptions we will replace with what the tests show.</p>
-      <div class="seg dl-row"><a class="btn ink" data-dl="plan">Download the canvas and business plan (PDF)</a></div></div>
+      <div class="seg dl-row"><a class="btn ink" data-dl="plan">Download the canvas and business plan (PDF)</a><a class="btn" href="#bizplan">The plan as fifteen slides</a></div></div>
     </div>
     <div class="qv-stats" data-reveal>
       <div><b>105,207</b><span>general clinics in Japan in 2024; almost all have no beds<a class="c" data-r="mhlw_clinics"></a></span></div>
@@ -671,6 +672,31 @@
     <div class="kill" data-reveal>
       <div><div class="kicker indigo">Decisions so far</div><p>Made before all the facts are in: start as a documentation tool, run inside the clinic, begin where language hurts most.</p></div>
       <div class="k"><div class="kicker accent">Test first</div><p>The riskiest hypothesis: does one question change a doctor's plan?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 12·c BUSINESS PLAN DECK -->
+<div class="divider" id="d-plan" style="--img:var(--plate-img)">
+  <div class="dv-img" data-speed="0.72" role="img" aria-label="The stomach and intestines plate from Kaitai Shinsho, shown as a negative"></div>
+  <div class="dv-in wrap"><span class="dv-num" data-speed="1.22">08</span><div><span class="dv-jp">計画</span><h2 class="dv-t">The plan</h2><p class="dv-l">Fifteen slides for Day 4: what we sell, to whom, for how much, and how we get there.</p></div></div>
+  <span class="dv-cap mono">腸胃篇圖: stomach and intestines, Kaitai Shinsho, 1774</span>
+</div>
+
+<section id="bizplan" class="night pitch" data-title="Business plan deck">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-num mono">12·c</div>
+      <div><div class="kicker light">The business plan deck · Day 4, Wed 9 December, Koganei</div>
+      <h2 class="sec-title" id="bpTitle">The business plan. <em>Fifteen slides.</em></h2>
+      <p class="stand">A cover, the contents and fifteen slides, the course's limit. Arrow keys or click to move; F for full screen. The lens ring glides from slide to slide, the big numeral grows out of the contents, and the slide leans toward your pointer.</p>
+      <div class="seg dl-row bp-links"><a class="btn solid" data-dl="bpptx">Download PowerPoint</a><a class="btn ghost" data-dl="bpdf">Download PDF</a></div></div>
+    </div>
+    <div class="deck-wrap">
+      <div class="deck" id="bp" tabindex="0" role="region" aria-roledescription="slide deck"><div class="deck-stage" id="bpStage"></div></div>
+      <div class="deck-prog"><i id="bpProg"></i></div>
+      <div class="deck-ctl"><button class="chip" id="bpPrev">Previous</button><button class="chip" id="bpNext">Next</button><span class="mono" id="bpCount"></span><span class="deck-sp"></span><a class="chip" data-dl="bpdf">Download PDF</a><a class="chip" data-dl="bpptx">Download PowerPoint</a><button class="chip" id="bpMotion" aria-pressed="true">Motion on</button><button class="chip" id="bpFull">Present</button></div>
+      <div class="deck-thumbs" id="bpThumbs"></div>
     </div>
   </div>
 </section>
@@ -705,7 +731,7 @@
       <div class="live-qr" id="liveQr" role="img" aria-label="QR code for the live site"></div>
       <div><div class="kicker light">Live site</div><p class="live-url"><a id="liveUrl" target="_blank" rel="noopener"></a></p>
         <p class="body">Scan the code or open the link: the consultation, the working core and the deck run on any phone.</p>
-        <div class="seg"><a class="btn solid" data-dl="pdf">Download the deck as PDF</a><a class="btn ghost" data-dl="pptx">Download as PowerPoint</a><a class="btn ghost" data-dl="plan">Canvas and business plan (PDF)</a></div>
+        <div class="seg"><a class="btn solid" data-dl="pdf">Download the deck as PDF</a><a class="btn ghost" data-dl="pptx">Download as PowerPoint</a><a class="btn ghost" data-dl="plan">Canvas and business plan (PDF)</a><a class="btn ghost" data-dl="bpptx">Business plan deck (PowerPoint)</a><a class="btn ghost" data-dl="bpdf">Business plan deck (PDF)</a></div>
         <p class="note light">The PowerPoint uses Cambria and Calibri, which come with Office; the PDF keeps the site's fonts.</p></div>
     </div>
   </div>

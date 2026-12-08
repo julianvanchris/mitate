@@ -34,6 +34,32 @@ assert gp_clinic == 270_000 and payback == 9
 assert breakeven == 297 and round(100 * breakeven / CLINICS, 1) == 0.3
 assert round(FOREIGN / 1e6, 1) == 4.1
 
+# five-year projection for the business plan deck (Day 4): planning assumptions, replaced after the December tests
+YEARS = [2027, 2028, 2029, 2030, 2031]
+CLINICS_END = [3, 30, 150, 450, target]   # clinics at year end: the 2027 pilot (three clinics, free), then 1 % by 2031
+TEAM_YEAR = [10, 30, 50, 70, 80]          # team and overhead, yen million a year; the last is TEAM_COST
+assert TEAM_YEAR[-1] * 1e6 == TEAM_COST
+rows, prev, cum = [], 0, 0.0
+for y, end, team in zip(YEARS, CLINICS_END, TEAM_YEAR):
+    paying = 0 if y == YEARS[0] else (prev + end) / 2        # average paying clinics in the year
+    rev = paying * year / 1e6
+    gp, acq = rev * MARGIN, (end - prev) * CAC / 1e6
+    op = gp - team - acq
+    cum += op
+    rows.append(dict(year=y, clinics=end, rev=rev, gp=gp, team=team, acq=acq, op=op, cum=cum))
+    prev = end
+trough = -min(r["cum"] for r in rows)                        # cash needed before the first profitable year
+first_profit = next(r["year"] for r in rows if r["op"] > 0)
+stages = [("Grants", "2027", -rows[0]["op"]), ("Seed", "2028", -rows[1]["op"]), ("Series A", "2029 to 2030", -rows[2]["op"] - rows[3]["op"])]
+stages = [(n, w, round(v, -1)) for n, w, v in stages]         # to the nearest ¥10 million
+spend_team = sum(r["team"] for r in rows if r["op"] < 0)
+spend_acq = sum(r["acq"] for r in rows if r["op"] < 0)
+assert [round(r["rev"], 1) for r in rows] == [0.0, 5.9, 32.4, 108.0, 270.4]
+assert [round(r["op"], 1) for r in rows] == [-10.6, -30.9, -49.7, -49.0, 2.4]
+assert round(trough, 1) == 140.2 and first_profit == 2031
+assert [s[2] for s in stages] == [10, 30, 100] and sum(s[2] for s in stages) == round(trough, -1) == 140
+assert round(spend_team / (spend_team + spend_acq), 2) == 0.64
+
 Y = r"\textyen"
 M = {
     "Clinics": f"{CLINICS:,}", "SpecClinics": f"{spec:,}", "TargetClinics": f"{target:,}",
@@ -53,3 +79,16 @@ site = (HERE.parent / "site" / "index.html").read_text(encoding="utf-8")
 for s in [f"{breakeven} clinics", f"¥{som / 1e6:.0f} million", f"{payback} months", f"¥{tam / 1e9:.1f} billion", f"{CLINICS:,}"]:
     assert s in site, f"site/index.html does not quote {s}"
 print("numbers.tex written;", len(M), "values; site agrees")
+
+# the same values for the business plan deck in the page (site/bizplan.js reads window.MITATE_PLAN)
+import json
+P = dict(clinics=CLINICS, foreign=FOREIGN, ubie=UBIE, listen=LISTEN, second=SECOND, price=PRICE, specShare=SPEC_SHARE,
+         targetShare=TARGET_SHARE, margin=MARGIN, cac=CAC, teamCost=TEAM_COST, spec=spec, target=target, tam=tam, sam=sam,
+         som=som, gpClinic=gp_clinic, payback=payback, breakeven=breakeven,
+         rows=[{k: round(v, 1) if isinstance(v, float) else v for k, v in r.items()} for r in rows],
+         trough=round(trough, -1), firstProfit=first_profit, stages=[dict(name=n, when=w, m=v) for n, w, v in stages],
+         teamShare=round(spend_team / (spend_team + spend_acq), 2))
+(HERE.parent / "site" / "plannum.js").write_text(
+    "/* written by plan/plan_numbers.py with asserts; do not edit. Planning assumptions except clinics, foreign, ubie. */\n"
+    f"window.MITATE_PLAN = {json.dumps(P)};\n", encoding="utf-8")
+print("site/plannum.js written: projection", [r["year"] for r in rows], "- need", round(trough, -1), "million yen")

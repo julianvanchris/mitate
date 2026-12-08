@@ -6,8 +6,8 @@
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
-  const deck = $("deck"), stage = $("deckStage"), D = window.MITATE, A = window.MitateArt;
-  if (!deck || !stage || !D || !A) return;
+  const D = window.MITATE, A = window.MitateArt;
+  if (!D || !A) return;
   const esc = A.esc;
   const M = 'font-family="JetBrains Mono, Consolas, monospace"', F = 'font-family="Inter Tight, Arial, sans-serif"', SF = 'font-family="Instrument Serif, Georgia, serif"';
   const head = k => `<div class="sl-k" data-m="k"><span class="sl-n"></span> · ${k.replace(/^\d\d · /, "")}</div><div class="sl-brand"><span data-m="brand">Mitate</span><span class="jp">見立て</span></div>`;   // numbers filled in order
@@ -304,94 +304,129 @@
     "Try it live": "Scan the code to try the consultation and the working core on your phone. The deck is there too, as PDF and PowerPoint."
   };
 
-  // ---------------------------------------------------------------- build the frame
-  const N = SL.length;
-  stage.innerHTML = SL.map(([t, cls, html], i) => `<section class="slide ${cls}" data-i="${i}" aria-label="Slide ${i + 1}: ${t}">${html}</section>`).join("");
-  const slides = Array.from(stage.querySelectorAll(".slide")), thumbs = $("deckThumbs"), prog = $("deckProg");
-  slides.forEach((s, i) => {
-    const pg = s.querySelector(".sl-pg"); if (pg) pg.textContent = `MITATE · ${String(i + 1).padStart(2, "0")} / ${N}`;
-    s.querySelectorAll(".sl-n").forEach(n => { n.textContent = String(i).padStart(2, "0"); });
-  });
-  if ($("deckTitle")) $("deckTitle").innerHTML = `${NUMW[N] || N} slides. <em>One story.</em>`;
-  const lim = slides[11]; if (lim) lim.style.setProperty("--dv", dvImg("d-test"));
-  thumbs.innerHTML = SL.map(([t], i) => `<button data-i="${i}" title="${t}">${String(i + 1).padStart(2, "0")}</button>`).join("");
-  thumbs.style.setProperty("--n", N);
-  deck.setAttribute("aria-label", `Pitch deck, ${N} slides`);
-  // the team slide reads the site's team cards (#team): role, name and work are written once, in index.html
-  const TEAM = [...document.querySelectorAll("#team .team > div")].map(d => ["i", ".tm", "span"].map(s => d.querySelector(s).textContent.trim()));
-  $("slNames").textContent = TEAM.map(t => t[1]).filter(Boolean).join(" · ") || "Team Mitate";
-  $("slTeam").innerHTML = TEAM.map(([r, n, w]) => `<div><i>${esc(r)}</i><b>${esc(n || "We are looking")}</b><span>${esc(w)}</span></div>`).join("");
+  // ---------------------------------------------------------------- the pitch, in the shared frame
+  window.MitateDeckKit = { mount, visit, icon, screen, miniMatrix, timeline, team, dvImg, NUMW, esc };
+  if (!$("deck") || !$("deckStage")) return;
+  window.MitateDeck = mount({ id: "deck", SL, NOTES, pg: "MITATE", label: "Pitch deck", store: "mitate-deck-motion",
+    before(slides) {
+      slides.forEach((s, i) => s.querySelectorAll(".sl-n").forEach(n => { n.textContent = String(i).padStart(2, "0"); }));
+      if ($("deckTitle")) $("deckTitle").innerHTML = `${NUMW[slides.length] || slides.length} slides. <em>One story.</em>`;
+      if (slides[11]) slides[11].style.setProperty("--dv", dvImg("d-test"));
+      const T = team();          // the team slide reads the site's team cards (#team): role, name and work are written once, in index.html
+      $("slNames").textContent = T.map(t => t[1]).filter(Boolean).join(" · ") || "Team Mitate";
+      $("slTeam").innerHTML = T.map(([r, n, w]) => `<div><i>${esc(r)}</i><b>${esc(n || "We are looking")}</b><span>${esc(w)}</span></div>`).join("");
+    } });
 
-  // entrances: content rises in reading order; curves draw, dots pop; what morphs is left to the morph
-  const SEQ = ".sl-lede, .sl-sub, .sl-facts li, .sl-pic, .sl-people > div, .sl-verbs > div, .sl-words span, .sl-list li, .sl-team > div, .sl-ask > div, .sl-thanks, .sl-take, .sl-in, .sl-jp";
-  slides.forEach(s => {
-    let i = 0;
-    s.querySelectorAll(SEQ).forEach(el => { if (el.closest("[data-m]") || el.querySelector("[data-m]")) return; el.classList.add("sl-in"); el.style.animationDelay = (220 + 70 * i++) + "ms"; });
-    s.querySelectorAll(".draw").forEach((el, k) => { el.style.animationDelay = (420 + 160 * k) + "ms"; });
-    s.querySelectorAll(".pop").forEach((el, k) => { el.style.animationDelay = (520 + 80 * k) + "ms"; });
-    s.querySelectorAll(".grow").forEach((el, k) => { el.style.animationDelay = (600 + 60 * k) + "ms"; });
-  });
-  function play(s) { slides.forEach(x => x.classList.remove("play")); void s.offsetWidth; s.classList.add("play"); }
+  function team() { return [...document.querySelectorAll("#team .team > div")].map(d => ["i", ".tm", "span"].map(q => d.querySelector(q).textContent.trim())); }
 
-  // ---------------------------------------------------------------- navigate: morph when the browser can
-  let cur = 0, seq = 0, motion = true;
-  const VT = typeof document.startViewTransition === "function";
-  try { motion = localStorage.getItem("mitate-deck-motion") !== "off"; } catch (e) { /* storage blocked: keep motion on */ }
-  function setMotion(on) {
-    motion = on; deck.classList.toggle("calm", !on);
-    const b = $("deckMotion"); b.textContent = on ? "Motion on" : "Motion off"; b.setAttribute("aria-pressed", String(on));
-    try { localStorage.setItem("mitate-deck-motion", on ? "on" : "off"); } catch (e) { /* not remembered */ }
+  /* mount(cfg): one deck in its frame. cfg.id names the elements: #id (the frame), #idStage, #idThumbs, #idProg, #idCount,
+     #idPrev, #idNext, #idFull, #idMotion. cfg.SL = [[title, class, html], ...]; cfg.NOTES = {title: speaker notes};
+     cfg.before(slides) runs after the slides are in the page, before entrances are set. Morph: elements with data-m="x" glide
+     between slides that share x; data-m="x@k" takes part only when the other slide is number k (index from 0).
+     3D: the slide tilts with the pointer and layers with style="--z:n" shift by n px (negative: behind the page). */
+  function mount(cfg) {
+    const id = cfg.id, deck = $(id), stage = $(id + "Stage"), thumbs = $(id + "Thumbs"), prog = $(id + "Prog"), SL = cfg.SL, N = SL.length, NOTES = cfg.NOTES || {};
+    stage.innerHTML = SL.map(([t, cls, html], i) => `<section class="slide ${cls}" data-i="${i}" aria-label="Slide ${i + 1}: ${t}">${html}</section>`).join("");
+    const slides = Array.from(stage.querySelectorAll(".slide"));
+    slides.forEach((s, i) => { const pg = s.querySelector(".sl-pg"); if (pg) pg.textContent = `${cfg.pg} · ${String(i + 1).padStart(2, "0")} / ${N}`; });
+    thumbs.innerHTML = SL.map(([t], i) => `<button data-i="${i}" title="${t}">${String(i + 1).padStart(2, "0")}</button>`).join("");
+    thumbs.style.setProperty("--n", N);
+    deck.setAttribute("aria-label", `${cfg.label}, ${N} slides`);
+    if (cfg.before) cfg.before(slides);
+
+    // entrances: content rises in reading order; curves draw, dots pop; what morphs is left to the morph
+    const SEQ = ".sl-lede, .sl-sub, .sl-facts li, .sl-pic, .sl-people > div, .sl-verbs > div, .sl-words span, .sl-list li, .sl-team > div, .sl-ask > div, .sl-thanks, .sl-take, .sl-in, .sl-jp, .sl-toc li, .sl-nums > div, .sl-tiers > div, .sl-cols > div, .sl-stages > div, .sl-seg li";
+    slides.forEach(s => {
+      let i = 0;
+      s.querySelectorAll(SEQ).forEach(el => { const fix = '[data-m]:not([data-m*="@"])'; if (el.closest(fix) || el.querySelector(fix)) return; el.classList.add("sl-in"); el.style.animationDelay = (220 + 70 * i++) + "ms"; });
+      s.querySelectorAll(".draw").forEach((el, k) => { el.style.animationDelay = (420 + 160 * k) + "ms"; });
+      s.querySelectorAll(".pop").forEach((el, k) => { el.style.animationDelay = (520 + 80 * k) + "ms"; });
+      s.querySelectorAll(".grow, .grow-y").forEach((el, k) => { el.style.animationDelay = (600 + 60 * k) + "ms"; });
+    });
+    function play(s) { slides.forEach(x => x.classList.remove("play")); void s.offsetWidth; s.classList.add("play"); }
+
+    // navigate: morph when the browser can
+    let cur = 0, seq = 0, motion = true;
+    const VT = typeof document.startViewTransition === "function";
+    try { motion = localStorage.getItem(cfg.store) !== "off"; } catch (e) { /* storage blocked: keep motion on */ }
+    function setMotion(on) {
+      motion = on; deck.classList.toggle("calm", !on);
+      const b = $(id + "Motion"); b.textContent = on ? "Motion on" : "Motion off"; b.setAttribute("aria-pressed", String(on));
+      if (!on) { tilt.tx = tilt.ty = 0; kick(); }
+      try { localStorage.setItem(cfg.store, on ? "on" : "off"); } catch (e) { /* not remembered */ }
+    }
+    const name = (s, on, other) => s.querySelectorAll("[data-m]").forEach(e => {
+      let m = e.dataset.m; const at = m.indexOf("@");
+      if (at > 0) { if (on && +m.slice(at + 1) !== other) return; m = m.slice(0, at); }
+      e.style.viewTransitionName = on ? "m-" + m : "";
+    });
+    function show(i) {
+      cur = (i + N) % N;
+      slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+      thumbs.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === cur));
+      $(id + "Count").textContent = String(cur + 1).padStart(2, "0") + " / " + N + " · " + SL[cur][0];
+      prog.style.transform = `scaleX(${(cur + 1) / N})`;
+    }
+    function go(i) {
+      const next = (i + N) % N; if (next === cur) return;
+      const from = slides[cur], to = slides[next], was = cur;
+      if (!VT || !motion) { show(next); play(to); return; }
+      const my = ++seq, root = document.documentElement;
+      root.dataset.deckDir = next > cur ? "fwd" : "back";
+      root.classList.add("deck-vt"); stage.classList.add("vt"); name(from, true, next);
+      let t;
+      const done = () => { name(to, false); root.classList.remove("deck-vt"); stage.classList.remove("vt"); };
+      try { t = document.startViewTransition(() => { name(from, false); show(next); name(to, true, was); play(to); }); }
+      catch (e) { name(from, false); done(); show(next); play(to); return; }
+      t.finished.finally(() => { if (my === seq) done(); });
+    }
+    function scale() {
+      const w = deck.clientWidth, h = deck.clientHeight, s = Math.min(w / 1280, h / 720);
+      stage.style.transform = `translate(${(w - 1280 * s) / 2}px, ${(h - 720 * s) / 2}px) scale(${s})`;
+    }
+    function present() {
+      const max = () => { deck.classList.toggle("deck-max"); scale(); deck.focus({ preventScroll: true }); play(slides[cur]); };
+      if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+      if (deck.classList.contains("deck-max") || !deck.requestFullscreen) { max(); return; }
+      deck.requestFullscreen().then(() => { deck.focus({ preventScroll: true }); play(slides[cur]); }).catch(max);
+    }
+
+    // 3D: the slide leans toward the pointer; layers with --z shift with depth (eased, so it floats)
+    const tilt = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
+    function kick() { if (!tilt.raf) tilt.raf = requestAnimationFrame(step); }
+    function step() {
+      tilt.x += (tilt.tx - tilt.x) * 0.07; tilt.y += (tilt.ty - tilt.y) * 0.07;
+      stage.style.setProperty("--px", tilt.x.toFixed(4)); stage.style.setProperty("--py", tilt.y.toFixed(4));
+      tilt.raf = Math.abs(tilt.tx - tilt.x) + Math.abs(tilt.ty - tilt.y) > 0.0008 ? requestAnimationFrame(step) : 0;
+    }
+    deck.addEventListener("pointermove", e => {
+      if (!motion || e.pointerType === "touch") return;
+      const r = deck.getBoundingClientRect();
+      tilt.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)); tilt.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)); kick();
+    });
+    deck.addEventListener("pointerleave", () => { tilt.tx = tilt.ty = 0; kick(); });
+
+    $(id + "Prev").addEventListener("click", () => go(cur - 1));
+    $(id + "Next").addEventListener("click", () => go(cur + 1));
+    thumbs.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) go(+b.dataset.i); });
+    deck.addEventListener("click", e => { if (e.target.closest("a, button")) return; const r = deck.getBoundingClientRect(); go(cur + (e.clientX - r.left < r.width * 0.3 ? -1 : 1)); deck.focus({ preventScroll: true }); });
+    deck.addEventListener("keydown", e => {
+      if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); e.stopPropagation(); go(cur + 1); }
+      else if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); e.stopPropagation(); go(cur - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); } else if (e.key === "End") { e.preventDefault(); go(N - 1); }
+      else if (e.key === "f" || e.key === "F") { e.preventDefault(); present(); }
+      else if (e.key === "Escape" && deck.classList.contains("deck-max")) { deck.classList.remove("deck-max"); scale(); }
+    });
+    $(id + "Full").addEventListener("click", present);
+    $(id + "Motion").addEventListener("click", () => setMotion(!motion));
+    setMotion(motion);
+    document.addEventListener("fullscreenchange", scale);
+    window.addEventListener("resize", scale);
+    if (window.ResizeObserver) new ResizeObserver(scale).observe(deck);
+    if (location.hash === "#print-" + id) { document.body.classList.add("print-deck"); deck.closest("section").classList.add("print-me"); }   // headless PDF of this deck alone
+    show(0); scale();
+    let seen = false;
+    new IntersectionObserver(es => { if (es[0].isIntersecting && !seen) { seen = true; play(slides[cur]); } }, { threshold: 0.35 }).observe(deck);
+    return { go, count: N, slides, titles: SL.map(x => x[0]), notes: i => NOTES[SL[i][0]] || "", sections: cfg.sections || null };
   }
-  const name = (s, on) => s.querySelectorAll("[data-m]").forEach(e => { e.style.viewTransitionName = on ? "m-" + e.dataset.m : ""; });
-  function show(i) {
-    cur = (i + N) % N;
-    slides.forEach((s, k) => s.classList.toggle("on", k === cur));
-    thumbs.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === cur));
-    $("deckCount").textContent = String(cur + 1).padStart(2, "0") + " / " + N + " · " + SL[cur][0];
-    prog.style.transform = `scaleX(${(cur + 1) / N})`;
-  }
-  function go(i) {
-    const next = (i + N) % N; if (next === cur) return;
-    const from = slides[cur], to = slides[next];
-    if (!VT || !motion) { show(next); play(to); return; }
-    const my = ++seq, root = document.documentElement;
-    root.dataset.deckDir = next > cur ? "fwd" : "back";
-    root.classList.add("deck-vt"); name(from, true);
-    let t;
-    try { t = document.startViewTransition(() => { name(from, false); show(next); name(to, true); play(to); }); }
-    catch (e) { name(from, false); root.classList.remove("deck-vt"); show(next); play(to); return; }
-    t.finished.finally(() => { if (my !== seq) return; name(to, false); root.classList.remove("deck-vt"); });
-  }
-  function scale() {
-    const w = deck.clientWidth, h = deck.clientHeight, s = Math.min(w / 1280, h / 720);
-    stage.style.transform = `translate(${(w - 1280 * s) / 2}px, ${(h - 720 * s) / 2}px) scale(${s})`;
-  }
-  function present() {
-    const max = () => { deck.classList.toggle("deck-max"); scale(); deck.focus({ preventScroll: true }); play(slides[cur]); };
-    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
-    if (deck.classList.contains("deck-max") || !deck.requestFullscreen) { max(); return; }
-    deck.requestFullscreen().then(() => { deck.focus({ preventScroll: true }); play(slides[cur]); }).catch(max);
-  }
-  $("deckPrev").addEventListener("click", () => go(cur - 1));
-  $("deckNext").addEventListener("click", () => go(cur + 1));
-  thumbs.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) go(+b.dataset.i); });
-  deck.addEventListener("click", e => { if (e.target.closest("a, button")) return; const r = deck.getBoundingClientRect(); go(cur + (e.clientX - r.left < r.width * 0.3 ? -1 : 1)); deck.focus({ preventScroll: true }); });
-  deck.addEventListener("keydown", e => {
-    if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); e.stopPropagation(); go(cur + 1); }
-    else if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); e.stopPropagation(); go(cur - 1); }
-    else if (e.key === "Home") { e.preventDefault(); go(0); } else if (e.key === "End") { e.preventDefault(); go(N - 1); }
-    else if (e.key === "f" || e.key === "F") { e.preventDefault(); present(); }
-    else if (e.key === "Escape" && deck.classList.contains("deck-max")) { deck.classList.remove("deck-max"); scale(); }
-  });
-  $("deckFull").addEventListener("click", present);
-  $("deckMotion").addEventListener("click", () => setMotion(!motion));
-  setMotion(motion);
-  document.addEventListener("fullscreenchange", scale);
-  window.addEventListener("resize", scale);
-  if (window.ResizeObserver) new ResizeObserver(scale).observe(deck);
-  if (/print-deck/.test(location.hash)) document.body.classList.add("print-deck");   // for a headless PDF of the deck alone
-  show(0); scale();
-  let seen = false;
-  new IntersectionObserver(es => { if (es[0].isIntersecting && !seen) { seen = true; play(slides[cur]); } }, { threshold: 0.35 }).observe(deck);
-  window.MitateDeck = { go, count: N, slides, titles: SL.map(x => x[0]), notes: i => NOTES[SL[i][0]] || "" };
 })();

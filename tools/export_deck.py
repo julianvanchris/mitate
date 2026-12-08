@@ -1,6 +1,7 @@
 """The pitch deck as PDF and PowerPoint, from the same slides the page shows.
 
-    python tools/export_deck.py            # writes static/Mitate_Pitch.pdf, static/Mitate_Pitch.pptx and dated copies
+    python tools/export_deck.py            # the pitch: static/Mitate_Pitch.pdf, static/Mitate_Pitch.pptx and dated copies
+    python tools/export_deck.py plan       # the business plan deck: static/Mitate_Business_Plan_Deck.pdf and .pptx
 
 PDF: headless Chrome prints the deck in print mode (#print-deck), one 1280 × 720 page per slide, the site's own fonts.
 PowerPoint: the same print layout, re-laid out with Office fonts (Cambria, Calibri, Consolas, Yu Mincho, Yu Gothic) so every
@@ -27,7 +28,10 @@ import build  # noqa: E402
 CHROME = os.environ.get("CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 PORT = 9341
 STATIC = HERE / "static"
-DATED = "Evan) 113026_Mitate_Pitch"
+DECKS = {   # frame id in the page, its script object, output name, dated copy, fewest slides expected, PowerPoint title
+    "pitch": dict(id="deck", api="MitateDeck", out="Mitate_Pitch", dated="Evan) 113026_Mitate_Pitch", least=16, title="Mitate for Clinics: pitch"),
+    "plan": dict(id="bp", api="MitatePlanDeck", out="Mitate_Business_Plan_Deck", dated="Evan) 120926_Mitate_Business_Plan", least=17, title="Mitate: business plan"),
+}
 PICS = ".sl-pic, .sl-plate, .sl-qr, .sl-tbl, .sl-people .ini, .sl-people svg, div[role=img]"
 OFFICE = ":root{--serif:Cambria,'Yu Mincho',serif;--sans:Calibri,'Yu Gothic',sans-serif;--mono:Consolas,'Yu Gothic',monospace;--jp:'Yu Mincho',serif}"
 
@@ -36,7 +40,9 @@ EXTRACT = r"""
   const PICS = %s;
   const hex = c => { const m = c.match(/\d+(\.\d+)?/g); if (!m) return "000000"; return m.slice(0, 3).map(v => (+v).toString(16).padStart(2, "0")).join("").toUpperCase(); };
   const alpha = c => { const m = c.match(/rgba\([^)]*,\s*([\d.]+)\)/); return m ? +m[1] : 1; };
-  return [...document.querySelectorAll("#deckStage .slide")].map((slide, si) => {
+  const API = window.__API__, all = [...document.querySelectorAll("#__ID__Stage .slide")];
+  const mname = el => { const h = el.closest("[data-m]"); if (!h) return ""; const [m, k] = h.dataset.m.split("@"); return k === undefined || +k === all.indexOf(el.closest(".slide")) + 1 ? m : ""; };
+  return all.map((slide, si) => {
     const sb = slide.getBoundingClientRect();
     const pics = [...slide.querySelectorAll(PICS)].filter(el => !(el.parentElement && el.parentElement.closest(PICS)));
     const inPic = n => pics.some(p => p.contains(n));
@@ -48,7 +54,7 @@ EXTRACT = r"""
                bold: (+cs.fontWeight || 400) >= 600, italic: cs.fontStyle === "italic", ls: parseFloat(cs.letterSpacing) || 0 };
     };
     const walk = el => {
-      if (inPic(el)) return;
+      if (inPic(el) || el.matches(".sl-ghost, .sl-lens")) return;
       const cs = getComputedStyle(el);
       if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) return;
       let group = [], nodes = [];
@@ -63,7 +69,7 @@ EXTRACT = r"""
             const runs = []; group.forEach(r => { const t = r.text.replace(/\s+/g, " "); if (!t) return; const last = runs[runs.length - 1];
               if (last && last.font === r.font && last.size === r.size && last.color === r.color && last.bold === r.bold && last.italic === r.italic) last.text += t; else runs.push({ ...r, text: t }); });
             if (runs.length) { runs[0].text = runs[0].text.replace(/^ /, ""); runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/ $/, ""); }
-            boxes.push({ x: x0 - sb.left, y: y0 - sb.top, w: x1 - x0, h: y1 - y0, align: cs.textAlign, lh, lines: Math.round((y1 - y0) / lh), runs, title: !!el.closest("h2") });
+            boxes.push({ x: x0 - sb.left, y: y0 - sb.top, w: x1 - x0, h: y1 - y0, align: cs.textAlign, lh, lines: Math.round((y1 - y0) / lh), runs, title: !!el.closest("h2"), m: mname(nodes[0].nodeType === 1 ? nodes[0] : nodes[0].parentElement) });
           }
         }
         group = []; nodes = [];
@@ -82,11 +88,14 @@ EXTRACT = r"""
     };
     walk(slide);
     const bg = getComputedStyle(slide).backgroundColor;
-    return { i: si, bg: hex(bg), boxes, pics: pics.map(p => { const r = p.getBoundingClientRect(); return { x: r.left - sb.left, y: r.top - sb.top, w: r.width, h: r.height, label: p.getAttribute("aria-label") || p.className.baseVal || p.className || "picture" }; }),
-             notes: window.MitateDeck.notes(si), title: window.MitateDeck.titles[si] };
+    const lensEl = slide.querySelector(".sl-lens"), ghostEl = slide.querySelector(".sl-ghost"), rel = r => ({ x: r.left - sb.left, y: r.top - sb.top, w: r.width, h: r.height });
+    const lens = lensEl ? { ...rel(lensEl.getBoundingClientRect()), color: hex(getComputedStyle(lensEl).borderTopColor), alpha: alpha(getComputedStyle(lensEl).borderTopColor) } : null;
+    const ghost = ghostEl ? { ...rel(ghostEl.getBoundingClientRect()), text: ghostEl.textContent.trim(), ...runOf(ghostEl.textContent.trim(), ghostEl) } : null;
+    return { i: si, bg: hex(bg), boxes, lens, ghost, pics: pics.map(p => { const r = p.getBoundingClientRect(); return { x: r.left - sb.left, y: r.top - sb.top, w: r.width, h: r.height, m: mname(p), label: p.getAttribute("aria-label") || p.className.baseVal || p.className || "picture" }; }),
+             notes: API.notes(si), title: API.titles[si], section: API.sections ? API.sections[si] : null };
   });
 })()
-""" % json.dumps(PICS)
+""".replace("%s", json.dumps(PICS))
 
 
 def cdp(ws, method, params=None, _id=[0]):
@@ -109,6 +118,9 @@ def js(ws, expr, wait=False):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
+    which = sys.argv[1] if len(sys.argv) > 1 else "pitch"
+    C = DECKS[which]
+    extract = EXTRACT.replace("__API__", C["api"]).replace("__ID__", C["id"])
     STATIC.mkdir(exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="mitate_deck_"))
     html = tmp / "deck.html"
@@ -125,38 +137,38 @@ def main():
         ws = websocket.create_connection(tab["webSocketDebuggerUrl"], timeout=180, suppress_origin=True)
         cdp(ws, "Page.enable")
         cdp(ws, "Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 900, "deviceScaleFactor": 2, "mobile": False})
-        cdp(ws, "Page.navigate", {"url": html.as_uri() + "#print-deck"})
+        cdp(ws, "Page.navigate", {"url": html.as_uri() + f"#print-{C['id']}"})
         js(ws, "new Promise(r => { const go = () => document.fonts.ready.then(() => setTimeout(r, 2500)); document.readyState === 'complete' ? go() : addEventListener('load', go); })", True)
-        n = js(ws, "document.querySelectorAll('#deckStage .slide').length")
-        assert n >= 16 and js(ws, "document.body.classList.contains('print-deck')"), "deck not in print mode"
+        n = js(ws, f"document.querySelectorAll('#{C['id']}Stage .slide').length")
+        assert n >= C["least"] and js(ws, "document.body.classList.contains('print-deck')"), "deck not in print mode"
 
         # 1. PDF, with the site's fonts
         pdf = cdp(ws, "Page.printToPDF", {"printBackground": True, "preferCSSPageSize": True, "marginTop": 0, "marginBottom": 0, "marginLeft": 0, "marginRight": 0})
-        (STATIC / "Mitate_Pitch.pdf").write_bytes(base64.b64decode(pdf["data"]))
+        (STATIC / f"{C['out']}.pdf").write_bytes(base64.b64decode(pdf["data"]))
 
         # 2. PowerPoint: print layout on screen, Office fonts, then read text and pictures
         cdp(ws, "Emulation.setEmulatedMedia", {"media": "print"})
         js(ws, f"(() => {{ const s = document.createElement('style'); s.textContent = {json.dumps(OFFICE)}; document.head.appendChild(s); }})()")
         js(ws, "new Promise(r => document.fonts.ready.then(() => setTimeout(r, 1200)))", True)
-        spec = js(ws, EXTRACT)
+        spec = js(ws, extract)
         pics = tmp / "pics"; pics.mkdir()
         for s in spec:
-            top = js(ws, f"(() => {{ const r = document.querySelectorAll('#deckStage .slide')[{s['i']}].getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY]; }})()")
+            top = js(ws, f"(() => {{ const r = document.querySelectorAll('#{C['id']}Stage .slide')[{s['i']}].getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY]; }})()")
             for k, p in enumerate(s["pics"]):
                 shot = cdp(ws, "Page.captureScreenshot", {"format": "png", "captureBeyondViewport": True,
                                                            "clip": {"x": top[0] + p["x"], "y": top[1] + p["y"], "width": p["w"], "height": p["h"], "scale": 1}})
                 f = pics / f"s{s['i']:02d}_{k}.png"
                 f.write_bytes(base64.b64decode(shot["data"])); p["file"] = str(f)
-        (tmp / "spec.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+        (tmp / "spec.json").write_text(json.dumps({"title": C["title"], "slides": spec}, ensure_ascii=False), encoding="utf-8")
         ws.close()
     finally:
         proc.terminate()
-    out = STATIC / "Mitate_Pitch.pptx"
+    out = STATIC / f"{C['out']}.pptx"
     r = subprocess.run(["node", str(HERE / "tools" / "make_pptx.js"), str(tmp / "spec.json"), str(out)], capture_output=True, text=True, encoding="utf-8")
     print(r.stdout.strip()); assert r.returncode == 0, r.stderr
     for ext in ("pdf", "pptx"):
-        shutil.copy2(STATIC / f"Mitate_Pitch.{ext}", HERE / f"{DATED}.{ext}")
-    print(f"{n} slides · static/Mitate_Pitch.pdf {(STATIC / 'Mitate_Pitch.pdf').stat().st_size // 1024} KB · static/Mitate_Pitch.pptx {out.stat().st_size // 1024} KB")
+        shutil.copy2(STATIC / f"{C['out']}.{ext}", HERE / f"{C['dated']}.{ext}")
+    print(f"{n} slides · static/{C['out']}.pdf {(STATIC / (C['out'] + '.pdf')).stat().st_size // 1024} KB · static/{C['out']}.pptx {out.stat().st_size // 1024} KB")
     print("spec and pictures:", tmp)
 
 

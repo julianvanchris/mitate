@@ -30,7 +30,8 @@ def main():
     assert not used_ev, f"evidence keys without a passage: {sorted(used_ev)}"
     print(f"references: {len(refs)} defined, {len(cited)} cited; never cited: {sorted(refs - cited) or 'none'}")
     # pitch style on slide text: the template literals of SL.push
-    text = " ".join(re.findall(r"SL\.push\(\[(.*?)\]\);", deck, re.S))
+    plan = (SITE / "bizplan.js").read_text(encoding="utf-8")
+    text = " ".join(re.findall(r"SL\.push\(\[(.*?)\]\);", deck, re.S) + re.findall(r"add\(\d+, \"s-\w+\", (.*?)\);\n", plan, re.S))
     text = re.sub(r"\$\{[^}]*\}", " ", re.sub(r"<[^>]+>", " ", text))
     assert not re.search(r"[−-]\s?\d", text), "minus sign before a number in the deck"
     assert not re.search(r"\b\d+\s?/\s?\d+\b", text), "N/N count in the deck"

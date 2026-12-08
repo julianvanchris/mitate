@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 SITE = HERE / "site"
-SCRIPTS = ["data.js", "art.js", "poc.js", "main.js", "demo.js", "lab.js", "deck.js", "scroll.js"]
+SCRIPTS = ["data.js", "art.js", "poc.js", "main.js", "demo.js", "lab.js", "deck.js", "plannum.js", "bizplan.js", "scroll.js"]
 APP_URL = "https://mitate-clinic.streamlit.app"                   # the Streamlit Community Cloud address (set when the app is created)
 RAW = "https://github.com/julianvanchris/mitate/raw/main/static/"     # the deck files, for pages outside Streamlit
 STANDALONE = HERE / "Evan) 113026_Mitate_Site.html"

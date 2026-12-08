@@ -6,7 +6,9 @@ the doctor what it could be, what must not be missed, the next question to ask a
 Team pitch site for Entrepreneurship Advanced 2026, Tokyo University of Agriculture and Technology: design thinking
 (empathize, define, ideate, prototype, test), a scripted consultation with fictional patients, a working proof of concept
 (multilingual symptom reader, BM25 evidence search with a cached clinic pack, next-best-question by information gain,
-a simulation and twelve live checks), competitors, limits, business model, roadmap and a 19-slide pitch deck.
+a simulation and twelve live checks), competitors, limits, business model, roadmap, a 20-slide pitch deck and the business plan as a deck for Day 4
+(cover, contents and fifteen slides: the course's limit). Both decks morph between slides (View Transitions; PowerPoint's
+Morph in the .pptx) and lean toward the pointer in 3D.
 
 Fictional patients only. Illustrative weights, not clinical likelihood ratios. Not medical advice.
 
@@ -24,7 +26,10 @@ python build.py                 # one self-contained page: Evan) 113026_Mitate_S
 python tools/check_site.py      # references, deck wording, scripts parse
 python tools/check_refs.py      # every DOI against Crossref
 node tools/test_poc.js          # the proof of concept's checks and simulation
+python plan/plan_numbers.py     # every plan number with asserts: plan/numbers.tex and site/plannum.js (the plan deck)
 python tools/export_deck.py     # static/Mitate_Pitch.pdf and .pptx (headless Chrome; pptxgenjs on NODE_PATH)
+python tools/export_deck.py plan   # static/Mitate_Business_Plan_Deck.pdf and .pptx
+python tools/qa_deck.py plan [office]   # layout check of a deck: overlaps, overflow, wording; office = the PowerPoint fonts
 ```
 
 Pictures: plates from Kaitai Shinsho (1774), public domain, via Wikimedia Commons (`tools/prep_images.py`).
