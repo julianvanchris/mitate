@@ -5,6 +5,7 @@ full screen in a component iframe, deployed like the Oddech site: GitHub reposit
 The pitch deck as PDF and PowerPoint is served from static/ (enableStaticServing in .streamlit/config.toml).
 Run locally:  streamlit run app.py
 """
+import importlib
 from pathlib import Path
 
 import streamlit as st
@@ -34,7 +35,10 @@ def stamp() -> float:
 @st.cache_data(show_spinner=False)
 def page(stamp: float) -> str:
     """The assembled page; `stamp` (newest file time) is part of the cache key, so a push rebuilds it.
-    Never name it with a leading underscore: Streamlit leaves such arguments out of the key."""
+    Never name it with a leading underscore: Streamlit leaves such arguments out of the key.
+    build is reloaded too: the server keeps the module it imported first, and an old build.py would assemble the new
+    files with the old script list (8 Dec 2026: the plan deck's scripts were left out)."""
+    importlib.reload(build)
     return build.page()
 
 
