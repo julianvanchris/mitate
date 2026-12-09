@@ -1,34 +1,47 @@
-/* Section 12·c: the business plan as a deck, for Day 4 (9 December 2026). A cover, a table of contents and fifteen
-   slides (the course's limit: at most fifteen, cover and contents not counted). Same frame as the pitch (deck.js mount):
+/* Section 12·c: the research-business plan as a deck, for Day 4 (9 December 2026). The course's ten sections (Session 10:
+   executive summary; problem and customer; solution and science; technology readiness and roadmap; market and opportunity;
+   business model; competition and advantage; team and partners; financial plan and funding; risks and impact), one or two
+   slides each: fifteen slides after a cover and the contents, the course's limit. Same frame as the pitch (deck.js mount):
    arrow keys, thumbnails, Present, PDF and PowerPoint. Motion: the lens ring glides to a new place on every slide and the
-   big background numeral morphs, growing out of its line in the contents; the slide leans toward the pointer and its
-   layers shift with depth. Numbers: window.MITATE_PLAN, written with asserts by plan/plan_numbers.py; every planning
-   number is marked as assumed on its slide. Fictional patients only. */
+   big background numeral morphs, growing out of its line in the contents; the slide leans toward the pointer and its layers
+   shift with depth. Numbers: window.MITATE_PLAN, written with asserts by plan/plan_numbers.py, and the proof of concept's
+   own simulation (window.MitateSim, lab.js); every planning number is marked as assumed on its slide. Fictional patients only. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
-  const K = window.MitateDeckKit, P = window.MITATE_PLAN, D = window.MITATE, A = window.MitateArt;
-  if (!K || !P || !D || !A || !$("bp") || !$("bpStage")) return;
+  const K = window.MitateDeckKit, P = window.MITATE_PLAN, D = window.MITATE, A = window.MitateArt, SIM = window.MitateSim;
+  if (!K || !P || !D || !A || !SIM || !$("bp") || !$("bpStage")) return;
   const esc = K.esc;
   const M = 'font-family="JetBrains Mono, Consolas, monospace"', F = 'font-family="Inter Tight, Arial, sans-serif"', SF = 'font-family="Instrument Serif, Georgia, serif"';
   const n0 = v => Math.round(v).toLocaleString("en-US");
   const yen = v => "¥" + n0(v), mil = v => `¥${n0(v)} million`, bil = v => `¥${(v / 1e9).toFixed(1)} billion`, pct = v => `${Math.round(v * 100)} %`;
   const frac = v => [[1 / 4, "a quarter"], [1 / 3, "a third"], [1 / 2, "half"], [2 / 3, "two thirds"], [3 / 4, "three quarters"]].reduce((a, b) => Math.abs(b[0] - v) < Math.abs(a[0] - v) ? b : a)[1];
-  const AS = `<span class="tag assume">assumed</span>`;
+  const AS = `<span class="tag assume">assumed</span>`, UN = `<span class="tag untested">untested</span>`;
+  const pad = k => String(k).padStart(2, "0");
 
-  // ---------------------------------------------------------------- the fifteen, in four parts
-  const PARTS = [["The need", 1, 4], ["The answer", 5, 8], ["The business", 9, 13], ["The way there", 14, 15]];
-  const NAMES = ["Executive summary", "Problem", "Customers", "Why now", "Solution and value", "Product and proof of concept", "Market",
-    "Competition and edge", "Business model", "Go to market", "Operations and rules", "Financial plan", "Funding", "Milestones and risks", "Team and ask"];
+  // ---------------------------------------------------------------- the ten sections (course, Session 10) and their fifteen slides
+  const SECS = [["Executive summary", "The whole plan on one page", [1]], ["Problem and customer", "Who suffers, how much, evidence from users", [2, 3]],
+    ["Solution and science", "What it is; the research behind it", [4, 5]], ["Technology readiness and roadmap", "Level now, next steps, milestones", [6, 7]],
+    ["Market and opportunity", "Total, served and target market; why now", [8]], ["Business model", "Revenue model, unit economics, channels", [9, 10]],
+    ["Competition and advantage", "Alternatives, positioning, IP", [11]], ["Team and partners", "Skills, gaps, advisers, partners", [12]],
+    ["Financial plan and funding", "Assumptions, costs, the ask", [13, 14]], ["Risks and impact", "Main risks, what we do, social impact", [15]]];
+  const NAMES = ["Executive summary", "Problem", "Customers", "Solution and value", "The science and our evidence", "Technology readiness", "Roadmap and milestones",
+    "Market and why now", "Business model", "Go to market", "Competition, advantage and IP", "Team and partners", "Financial plan", "Funding and the ask", "Risks and impact"];
+  const secOf = k => SECS.findIndex(s => s[2].includes(k));
   // where the lens ring sits on each slide (left, top, diameter in px); it glides between them
   const LENS = [[912, 172, 196], [1000, 430, 420], [890, -170, 520], [1010, 360, 440], [-200, 400, 440], [1010, -120, 380], [820, 300, 560],
     [1030, 420, 380], [-160, -160, 480], [1000, 380, 460], [880, -180, 500], [-170, 420, 420], [1040, 400, 400], [860, 240, 520], [1010, -150, 420], [-140, 380, 460], [960, 300, 480]];
   const lens = i => { const [x, y, d] = LENS[i]; return `<span class="sl-lens" data-m="lens" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;--z:16" aria-hidden="true"></span>`; };
-  const ghost = k => `<div class="sl-ghost" data-m="num" style="--z:-22" aria-hidden="true">${String(k).padStart(2, "0")}</div>`;
-  const head = k => `<div class="sl-k" data-m="k">${String(k).padStart(2, "0")} · ${NAMES[k - 1]}</div><div class="sl-brand"><span data-m="brand">Mitate</span><span class="jp">見立て</span></div>`;
+  const ghost = k => `<div class="sl-ghost" data-m="num" style="--z:-22" aria-hidden="true">${pad(k)}</div>`;
+  const head = k => `<div class="sl-k" data-m="k">${pad(k)} · Section ${secOf(k) + 1} · ${SECS[secOf(k)][0]}</div><div class="sl-brand"><span data-m="brand">Mitate</span><span class="jp">見立て</span></div>`;
   const foot = left => `<div class="sl-foot" data-m="foot"><span>${left}</span><span class="sl-pg"></span></div>`;
   const S = [];
   const add = (k, cls, html) => S.push([k ? NAMES[k - 1] : html.title, cls, `${lens(S.length)}${k ? ghost(k) + head(k) : ""}${k ? html : html.body}`]);
+
+  // the proof of concept's smallest evidence: fictional patients drawn from its own model, right cause first after two questions
+  const at2 = k => ({ best: Math.round(100 * SIM[k].best.curve[2]), form: Math.round(100 * SIM[k].all.curve[2]) });
+  const E = { d: at2("dizzy"), f: at2("fever"), same: ["dizzy", "fever"].every(k => Math.abs(SIM[k].best.right - SIM[k].all.right) < 0.005) };
+  const ask = P.stages[0], gate = P.gates[1], seed = P.stages[1];
 
   // ---------------------------------------------------------------- pictures made for the plan
   function money() {         // revenue and costs a year (bars, up) and the cash we have used (area, down): all assumed
@@ -69,12 +82,20 @@
     });
     return s + `</svg>`;
   }
-  function useBar() {        // what the money pays for, before the first profitable year
-    const W = 1120, t = P.teamShare, wt = Math.round(W * t);
-    return `<svg viewBox="0 0 ${W} 74" role="img" aria-label="Use of funds: about ${frac(t)} for the team, about ${frac(1 - t)} to win clinics">` +
-      `<rect class="grow" x="0" y="30" width="${wt - 3}" height="14" fill="#7E98BC"/><rect class="grow" x="${wt + 3}" y="30" width="${W - wt - 3}" height="14" fill="#D9875C"/>` +
-      `<text x="0" y="18" ${M} font-size="12" fill="#7E98BC">THE TEAM · ABOUT ${frac(t).toUpperCase()}</text><text x="${W}" y="18" ${M} font-size="12" fill="#D9875C" text-anchor="end">WINNING CLINICS · ABOUT ${frac(1 - t).toUpperCase()}</text>` +
-      `<text x="0" y="66" ${F} font-size="14" fill="#9C958A">clinical lead, engineers, regulatory work, the clinic cache</text><text x="${W}" y="66" ${F} font-size="14" fill="#9C958A" text-anchor="end">onboarding visits, medical associations, record vendors</text></svg>`;
+  function trl() {           // technology readiness, levels 1 to 9 (European Commission, Horizon 2020 annex G); where Mitate is and goes
+    const W = 1120, H = 196, n = 9, g = 10, cw = (W - g * (n - 1)) / n, X = l => (l - 1) * (cw + g);
+    const names = [["Basic", "principles"], ["Concept", "formulated"], ["Proof of", "concept"], ["Validated", "in the lab"], ["Validated in a", "relevant setting"],
+      ["Shown in a", "relevant setting"], ["Prototype", "in real use"], ["Complete and", "qualified"], ["Proven in", "real use"]];
+    const marks = { 3: "TODAY", 4: "16 DEC 2026", 7: "DEC 2027 · LISTEN", 8: "2030", 9: "2031" };
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Technology readiness: level 3 today, level 4 after the December tests, level 7 for Listen in three clinics by December 2027, levels 8 and 9 by 2030 and 2031">`;
+    for (let l = 1; l <= n; l++) {
+      const x = X(l), now = l === 3, done = l < 3;
+      s += `<rect class="pop" x="${x.toFixed(1)}" y="44" width="${cw.toFixed(1)}" height="66" fill="${now ? "#B4532A" : done ? "#C9C2B6" : "none"}" stroke="${now ? "#B4532A" : done ? "#C9C2B6" : "#8A847A"}" stroke-width="1"/>`;
+      s += `<text x="${(x + 14).toFixed(1)}" y="92" ${SF} font-size="36" fill="${now ? "#F7F5F0" : "#1F1D1A"}">${l}</text>`;
+      names[l - 1].forEach((t, j) => { s += `<text x="${x.toFixed(1)}" y="${134 + 18 * j}" ${F} font-size="14" fill="${now ? "#B4532A" : "#4A4640"}">${t}</text>`; });
+      if (marks[l]) s += `<text x="${(l === 9 ? x + cw : x).toFixed(1)}" y="30" ${M} font-size="11.5" fill="${now ? "#B4532A" : "#2E4A6E"}" text-anchor="${l === 9 ? "end" : "start"}">${marks[l]}</text><line x1="${(l === 9 ? x + cw - 1 : x + 1).toFixed(1)}" x2="${(l === 9 ? x + cw - 1 : x + 1).toFixed(1)}" y1="35" y2="44" stroke="${now ? "#B4532A" : "#2E4A6E"}"/>`;
+    }
+    return s + `</svg>`;
   }
 
   // ---------------------------------------------------------------- cover and contents (not counted in the fifteen)
@@ -83,29 +104,31 @@
     <div class="sl-k" data-m="k">Entrepreneurship Advanced · TUAT · Day 4, 9 December 2026</div>
     <h2 class="sl-title" style="--z:6"><span data-m="brand">Mitate</span></h2>
     <div class="sl-jp">見立て · 事業計画</div>
-    <p class="sl-lede">Business plan.</p>
+    <p class="sl-lede">Research-business plan.</p>
     <p class="sl-sub" style="max-width:600px">A second look for clinic doctors in Japan. It listens to the patient in their own language and shows the doctor what must not be missed, the next question and the evidence. The doctor decides.</p>
     <p class="sl-sub sl-names" id="bpNames"></p>
     ${foot("Plate: 腸胃篇圖, Kaitai Shinsho, 1774 · public domain · planning numbers are assumptions until the tests replace them")}` });
   add(0, "s-paper", { title: "Contents", body: `
     <div class="sl-k" data-m="k">Contents</div><div class="sl-brand"><span data-m="brand">Mitate</span><span class="jp">見立て</span></div>
-    <h2 data-m="t">Fifteen answers, <em>one plan.</em></h2>
-    <div class="sl-toc">${PARTS.map(([p, a, b]) => `<div><div class="sl-k2">${p}</div><ol>${NAMES.slice(a - 1, b).map((n, j) => `<li><span class="n" data-m="num@${a + j + 1}">${String(a + j).padStart(2, "0")}</span><b>${n}</b></li>`).join("")}</ol></div>`).join("")}</div>
-    <p class="sl-take" style="font-size:26px">Every box on our canvas is a hypothesis. <em>This plan says which we test first.</em></p>
-    ${foot("Mitate business plan · Entrepreneurship Advanced 2026 · fifteen slides after the cover and contents")}` });
+    <h2 data-m="t">Ten sections, <em>fifteen slides.</em></h2>
+    <ol class="sl-toc10">${SECS.map(([n, d, ks], i) => `<li><span class="s">${i + 1}</span><b>${n}</b><small>${d}</small><span class="pp">${ks.map(k => `<span data-m="num@${k + 1}">${pad(k)}</span>`).join("")}</span></li>`).join("")}</ol>
+    <p class="sl-take" style="font-size:24px">Every box on our canvas is a hypothesis. <em>This plan says which we test first.</em></p>
+    ${foot("Sections: the research-business plan, course Session 10 · slide numbers on the right")}` });
 
-  // ---------------------------------------------------------------- the need
+  // ---------------------------------------------------------------- 1. executive summary
   add(1, "s-dark", `
     <h2 data-m="t">A second look, <em>before the first decision.</em></h2>
-    <p class="sl-sub" style="max-width:980px">Mitate listens to the patient in their own language, then shows the clinic doctor what it could be, what must not be missed, the next best question and the evidence for each line. The doctor decides; Mitate drafts the note.</p>
+    <p class="sl-sub" style="max-width:1000px">Mitate listens to the patient in their own language, then shows the clinic doctor what it could be, what must not be missed, the next best question and the evidence for each line. The doctor decides; Mitate drafts the note. Today it runs on fictional patients only.</p>
     <div class="sl-nums">
       <div><b>${n0(P.clinics)}</b><span>general clinics in Japan, 2024: our customers</span></div>
       <div><b class="acc">4 in 5</b><span>missed diagnoses in primary care began in the visit itself</span></div>
       <div><b>${yen(P.price)}</b><span>a month per clinic, a subscription ${AS}</span></div>
       <div><b>${mil(P.trough)}</b><span>to reach an operating profit in ${P.firstProfit} ${AS}</span></div>
     </div>
-    <p class="sl-take">Start as a documentation tool that needs no approval; <em>add diagnosis when the regulator agrees.</em></p>
-    ${foot("Sources: MHLW 2025; Singh et al. 2013 · price and funding are planning assumptions")}`);
+    <p class="sl-take" style="font-size:27px">We are raising ${mil(ask.m)} in grants <em>to prove that doctors use it, by December 2027.</em></p>
+    ${foot("Sources: MHLW 2025; Singh et al. 2013 · price, funding and the plan are assumptions")}`);
+
+  // ---------------------------------------------------------------- 2. problem and customer
   add(2, "s-paper", `
     <h2 data-m="t">Diagnosis fails quietly, <em>mostly in the conversation.</em></h2>
     <div class="sl-split">
@@ -133,21 +156,11 @@
         <li><b>Record vendors</b><span>offer AI without building it</span><span>revenue share</span></li>
       </ul>
     </div>
-    <p class="sl-take" style="font-size:25px">First: clinics in western Tokyo <em>that see many international students and workers.</em></p>
+    <p class="sl-take" style="font-size:24px">First: clinics in western Tokyo. <em>Evidence from users: none yet; five doctors and five clinics by 16 December.</em></p>
     ${foot("Composite people: quotes and segments are assumptions until interviews confirm them")}`);
-  add(4, "s-paper", `
-    <h2 data-m="t">Fewer hours, more languages, <em>small clinics.</em></h2>
-    <div class="sl-people" style="grid-template-columns:repeat(4,1fr);margin-top:34px">
-      <div>${K.icon("clock")}<b>A cap on hours</b><span>Since April 2024 most doctors' overtime is capped at 960 hours a year.</span></div>
-      <div>${K.icon("speech")}<b>Four million neighbours</b><span>Foreign residents reached ${(P.foreign / 1e6).toFixed(1)} million at the end of 2025, a record.</span></div>
-      <div>${K.icon("clinic")}<b>One doctor, no beds</b><span>Almost every general clinic has no beds; many belong to one doctor.</span></div>
-      <div>${K.icon("seal")}<b>Rules arriving</b><span>Draft review points for generative-AI medical devices, September 2026.</span></div>
-    </div>
-    <p class="sl-take">The same patients, in fewer hours and more languages. <em>A second look must cost the doctor no time.</em></p>
-    ${foot("Sources: MHLW, overtime rules for doctors; Immigration Services Agency 2026; MHLW 2025; PMDA 2026")}`);
 
-  // ---------------------------------------------------------------- the answer
-  add(5, "s-dark", `
+  // ---------------------------------------------------------------- 3. solution and science
+  add(4, "s-dark", `
     <h2 data-m="t">One screen, <em>and something for everyone in the room.</em></h2>
     <div class="sl-split" style="grid-template-columns:1.15fr .85fr;gap:44px;margin-top:10px">
       <div class="sl-pic">${K.screen()}</div>
@@ -160,19 +173,42 @@
     </div>
     ${foot("Design, untested · fictional patient · the doctor decides")}`);
   const CHK = window.MitateChecks || [], pass = CHK.filter(t => t.pass).length;
-  add(6, "s-paper", `
-    <h2 data-m="t">It already runs. <em>Its clinical value is untested.</em></h2>
-    <div class="sl-pic" style="margin-top:18px">${A.cag(false)}</div>
-    <ul class="sl-list sl-list-4">
-      <li><i>A</i>Reads symptoms in six languages<small>Japanese onomatopoeia included</small></li>
-      <li><i>B</i>Finds the evidence<small>a cached clinic pack, and a library searched per question</small></li>
-      <li><i>C</i>Picks the question that tells the most<small>Bayes' rule and information gain</small></li>
-      <li><i>D</i>${K.NUMW[pass] || pass} checks pass on the code<small>doctors and patients come next</small></li>
+  add(5, "s-paper", `
+    <h2 data-m="t">The research behind it, <em>and our smallest evidence.</em></h2>
+    <div class="sl-split" style="grid-template-columns:1.02fr .98fr;gap:40px;margin-top:14px">
+      <div class="sl-pic">${window.MitateCurve("dizzy", false)}</div>
+      <ul class="sl-list">
+        <li><i>A</i>Reads symptoms in six languages<small>Japanese onomatopoeia included</small></li>
+        <li><i>B</i>Finds the evidence for every line<small>a cached clinic pack, and a library searched per question</small></li>
+        <li><i>C</i>Asks the question that tells the most<small>Bayes' rule and expected information gain</small></li>
+        <li><i>D</i>${K.NUMW[pass] || pass} checks pass on the code<small>it runs in the site today; doctors and patients come next</small></li>
+      </ul>
+    </div>
+    <p class="sl-take" style="font-size:22px">Two questions: the right cause first for ${E.d.best} in 100 fictional patients, ${E.d.form} with a fixed form. <em>A lead from a simulation on its own numbers.</em></p>
+    ${foot(`2,000 fictional patients a complaint; fever ${E.f.best} vs ${E.f.form}; ${E.same ? "same final accuracy" : "final accuracy differs"} · Chan et al. 2025; Lewis et al. 2020`)}`);
+
+  // ---------------------------------------------------------------- 4. technology readiness and roadmap
+  add(6, "s-paper2", `
+    <h2 data-m="t">Readiness level 3 today. <em>It runs; no doctor has used it.</em></h2>
+    <div class="sl-pic" style="margin-top:26px">${trl()}</div>
+    <ul class="sl-list sl-list-3" style="margin-top:20px">
+      <li><i>01</i>16 Dec 2026: level 4<small>five doctors read six fictional cases with Mitate; one suggestion is planted wrong</small></li>
+      <li><i>02</i>Dec 2027: level 7 for Listen<small>three real clinics, free, with ethics approval</small></li>
+      <li><i>03</i>2030 to 2031: levels 8 and 9<small>the clinical study, the device application, then approval</small></li>
     </ul>
-    ${foot("Cache-augmented generation: Chan et al. 2025 · retrieval: Lewis et al. 2020 · the proof of concept runs in the site")}`);
-  add(7, "s-paper2", `
+    ${foot("Levels: European Commission, Horizon 2020 annex G, 2014 · Mitate's levels are our reading")}`);
+  add(7, "s-paper", `
+    <h2 data-m="t">What we prove, by when. <em>And what we do if not.</em></h2>
+    <p class="sl-sub ladder-from"><b>From today:</b> the proof of concept runs and ${String(K.NUMW[pass] || pass).toLowerCase()} checks pass on its code, on fictional patients. No doctor or clinic has tried it yet.</p>
+    <table class="sl-ladder"><thead><tr><th>By</th><th>Money</th><th>We want</th><th>To prove</th><th>Pass bar</th><th>If not</th></tr></thead><tbody>
+      ${P.gates.map((g, k) => `<tr${k ? "" : ' class="now"'}><td>${esc(g.by)}</td><td>${esc(g.money)}</td><td>${esc(g.goal)}</td><td><b>${esc(g.prove)}</b></td><td>${esc(g.bar)}</td><td>${esc(g.pivot)}</td></tr>`).join("")}
+    </tbody></table>
+    ${foot("Money, clinics: the five-year plan, assumed · bars set before each test · Goh et al. 2024; Dratsch et al. 2023")}`);
+
+  // ---------------------------------------------------------------- 5. market and opportunity
+  add(8, "s-paper2", `
     <h2 data-m="t">One clinic in a hundred <em>is a business.</em></h2>
-    <div class="sl-split" style="grid-template-columns:.95fr 1.05fr;align-items:center;gap:40px">
+    <div class="sl-split" style="grid-template-columns:.8fr 1.2fr;align-items:center;gap:40px;margin-top:12px">
       <div class="sl-pic">${A.rings(P.clinics, P.spec, P.target, false)}</div>
       <div>
         <ul class="sl-seg sl-mkt">
@@ -181,25 +217,19 @@
           <li><b>Our specialties, ${pct(P.specShare)} ${AS}</b><span>${n0(P.spec)}</span><span>${bil(P.sam)}</span></li>
           <li class="first"><b>Our target, ${pct(P.targetShare)} ${AS}</b><span>${n0(P.target)}</span><span>${mil(P.som / 1e6)}</span></li>
         </ul>
-        <p class="sl-sub" style="font-size:18px;margin-top:18px">At ${yen(P.price)} a month per clinic. Specialties: internal medicine, family medicine and paediatrics.</p>
+        <p class="sl-sub" style="font-size:15px;margin-top:10px">At ${yen(P.price)} a month per clinic. Specialties: internal medicine, family medicine, paediatrics.</p>
+        <ul class="sl-why">
+          <li><b>Hours capped</b>Most doctors' overtime: 960 hours a year, since April 2024</li>
+          <li><b>Four million neighbours</b>Foreign residents: ${(P.foreign / 1e6).toFixed(1)} million at the end of 2025, a record</li>
+          <li><b>One doctor, no beds</b>Almost every general clinic has no beds</li>
+          <li><b>Rules arriving</b>Draft review points for generative-AI devices, September 2026</li>
+        </ul>
       </div>
     </div>
-    ${foot("Clinic count: MHLW 2025 · the shares and the price are planning assumptions")}`);
-  add(8, "s-paper", `
-    <h2 data-m="t">Strong players, each with one piece. <em>We aim for the whole visit.</em></h2>
-    <div class="sl-split" style="grid-template-columns:1.1fr .9fr;gap:40px;margin-top:4px">
-      <div class="sl-pic">${A.posMap(D.COMP, false, 640, 430)}</div>
-      <ul class="sl-list">
-        <li><i>01</i>Ubie leads AI intake in Japan<small>in ${n0(P.ubie)} institutions</small></li>
-        <li><i>02</i>Approved imaging AI reads one kind of picture</li>
-        <li><i>03</i>Clinician tools from the US follow US practice</li>
-        <li><i>04</i>Our edge is a design goal, untested<small>the whole visit, Japanese practice, the patient's language, a source on every line, inside the clinic</small></li>
-      </ul>
-    </div>
-    ${foot("Our reading of public pages, 30 November 2026 · Ubie product page · dashed circles: research systems")}`);
+    ${foot("MHLW 2025; MHLW overtime rules; Immigration Services Agency 2026; PMDA 2026 · shares and price assumed")}`);
 
-  // ---------------------------------------------------------------- the business
-  add(9, "s-paper2", `
+  // ---------------------------------------------------------------- 6. business model
+  add(9, "s-paper", `
     <h2 data-m="t">Clinics subscribe. <em>Cities pay for languages.</em></h2>
     <div class="sl-tiers">
       <div><i>Listen</i><b>${yen(P.listen)}</b><small>a month ${AS}</small><span>Intake in the patient's language and a drafted Japanese note. A documentation tool: no approval needed.</span></div>
@@ -222,16 +252,35 @@
     </ul>
     <p class="sl-take" style="font-size:26px">Our first customer will come from <em>someone who already trusts us.</em></p>
     ${foot("Course, Day 3: the first customer comes from someone who already trusts you · clinic record: Ueno 2026")}`);
-  add(11, "s-paper", `
-    <h2 data-m="t">Inside the clinic, <em>within Japan's rules.</em></h2>
-    <div class="sl-cols">
-      <div>${K.icon("speech")}<b>Partners</b><ul><li>Clinic doctors as advisers</li><li>District medical associations</li><li>Electronic record vendors</li><li>Medical interpreter services</li><li>City international associations</li></ul></div>
-      <div>${K.icon("clinic")}<b>What we do</b><ul><li>Curate guidelines and drug labels</li><li>Safety tests, language by language</li><li>An onboarding visit in each clinic</li><li>A monthly safety report: what was nearly missed</li><li>Run open models inside the clinic</li></ul></div>
-      <div>${K.icon("seal")}<b>Rules we work within</b><ul><li>The doctor diagnoses and decides (MHLW, 2018)</li><li>Software can be a medical device (PMDA draft, 2026)</li><li>Health data: MHLW security guideline 6.0</li><li>Notifiable diseases go to the health centre</li></ul></div>
+
+  // ---------------------------------------------------------------- 7. competition and advantage
+  add(11, "s-paper2", `
+    <h2 data-m="t">Strong players, each with one piece. <em>We aim for the whole visit.</em></h2>
+    <div class="sl-split" style="grid-template-columns:1.1fr .9fr;gap:40px;margin-top:4px">
+      <div class="sl-pic">${A.posMap(D.COMP, false, 640, 430)}</div>
+      <ul class="sl-list">
+        <li><i>01</i>Ubie leads AI intake in Japan<small>in ${n0(P.ubie)} institutions</small></li>
+        <li><i>02</i>Imaging AI reads one kind of picture<small>and clinician tools from the US follow US practice</small></li>
+        <li><i>03</i>Our edge is a design goal, untested<small>the whole visit, Japanese practice, the patient's language, a source on every line</small></li>
+        <li><i>04</i>IP: nothing filed<small>the methods are public; we would own the curated clinic pack, the safety tests per language and the code</small></li>
+      </ul>
     </div>
-    ${foot("Sources: MHLW 2018 notice; PMDA 2026 draft review points; MHLW security guideline 6.0; MHLW, dengue notification")}`);
+    ${foot("Our reading of public pages, 30 November 2026 · Ubie product page · dashed circles: research systems")}`);
+
+  // ---------------------------------------------------------------- 8. team and partners
+  add(12, "s-paper", `
+    <h2 data-m="t">Three of us, <em>and a seat for a clinician.</em></h2>
+    <div class="sl-team" id="bpTeam"></div>
+    <div class="sl-cols sl-cols-plain">
+      <div><b>Gaps</b><ul><li>A clinical lead, before any pilot</li><li>Regulatory work, before we consult PMDA</li><li>Selling to clinics: an association or a record vendor</li></ul></div>
+      <div><b>We ask for</b><ul><li>Five clinic doctors or senior medical students, one hour each</li><li>Ten people once lost for words at a Japanese clinic</li><li>One clinical mentor who will tell us when we are wrong</li></ul></div>
+      <div><b>Partners</b><ul><li>District medical associations</li><li>Electronic record vendors</li><li>Medical interpreter services</li><li>City international associations</li></ul></div>
+    </div>
+    ${foot("Roles as of 2 December 2026 · no adviser or partner has agreed yet")}`);
+
+  // ---------------------------------------------------------------- 9. financial plan and funding
   const R = P.rows, res = r => r.op >= 0 ? `profit ${n0(r.op)}` : `loss ${n0(-r.op)}`;
-  add(12, "s-paper2", `
+  add(13, "s-paper2", `
     <h2 data-m="t">Five years to an operating profit. <em>Every number assumed.</em></h2>
     <div class="sl-split" style="grid-template-columns:1.1fr .9fr;gap:40px;margin-top:6px">
       <div class="sl-pic">${money()}</div>
@@ -243,69 +292,67 @@
           <tr><td>Winning clinics</td>${R.map(r => `<td>${n0(r.acq)}</td>`).join("")}</tr>
           <tr class="res"><td>Result</td>${R.map(r => `<td class="${r.op >= 0 ? "pos" : ""}">${res(r)}</td>`).join("")}</tr>
         </tbody></table>
-        <p class="sl-sub" style="font-size:16px;margin-top:16px">The three pilot clinics use it free in 2027. Running costs are covered at ${n0(P.breakeven)} clinics; the profit waits until winning new clinics slows.</p>
+        <p class="sl-sub" style="font-size:15.5px;margin-top:14px">Assumed: ${yen(P.price)} a month, a ${pct(P.margin)} margin, ${yen(P.cac)} to win a clinic. The cost of each visit is not yet measured. The pilot clinics use it free in 2027; running costs are covered at ${n0(P.breakeven)} clinics. About ${frac(P.teamShare)} of the money pays the team, ${frac(1 - P.teamShare)} wins clinics.</p>
       </div>
     </div>
     ${foot("Assumed: price, margin, cost to win a clinic and team cost, as on slide 09 · the clinical study is not yet sized")}`);
-  add(13, "s-dark", `
-    <h2 data-m="t">About ${mil(P.trough)}, three rounds. <em>Each buys a proof.</em></h2>
-    <div class="sl-stages">${[
-      "The Listen pilot in three clinics, with ethics approval. From university and national proof-of-concept programmes (JST, NEDO).",
-      "Thirty paying clinics, the Second look in the pilot clinics, a clinical lead. From a university-linked venture fund and angels.",
-      "The clinical study, the device application, hundreds of clinics. From venture capital."].map((w, k) => {
-        const s = P.stages[k], g = P.gates[k + 1];
-        return `<div><i>${s.when}</i><b>${mil(s.m)}</b><em>${s.name}</em><span>${w}</span><p class="pv"><small>Proves</small>${esc(g.prove)}</p></div>`;
-      }).join("")}
+  add(14, "s-dark", `
+    <h2 data-m="t">We are raising ${mil(ask.m)}. <em>It proves that doctors use Mitate.</em></h2>
+    <div class="sl-ask4">
+      <div><i>Raising</i><b class="acc">${mil(ask.m)}</b><span>from university and national proof-of-concept grants: JST, NEDO</span></div>
+      <div><i>To achieve</i><b>Three clinics</b><span>Listen in real visits, free, with ethics approval</span></div>
+      <div><i>By</i><b>${esc(gate.by)}</b><span>one year of real visits</span></div>
+      <div><i>Proves, to whom</i><b>${esc(gate.prove)}</b><span>to the seed investors: a university-linked venture fund and angels</span></div>
     </div>
-    <div class="sl-pic" style="margin-top:26px">${useBar()}</div>
-    ${foot("Amounts: the plan's losses, nearest ¥10 million, assumed · bars: next slide · routes: course Session 3")}`);
+    <p class="sl-bar"><b>Pass bar:</b> ${esc(gate.bar.charAt(0).toLowerCase() + gate.bar.slice(1))}. <b>If not:</b> we do not ask them; ${esc(gate.pivot.charAt(0).toLowerCase() + gate.pivot.slice(1))}.</p>
+    <div class="sl-stages sl-stages-sm">${P.stages.map((s, k) => `<div${k ? "" : ' class="now"'}><i>${esc(s.when)} · ${esc(s.name)}</i><b>${mil(s.m)}</b><p class="pv"><small>Proves</small>${esc(P.gates[k + 1].prove)}</p></div>`).join("")}</div>
+    ${foot(`The plan's losses, nearest ¥10 million, assumed; about ${mil(P.trough)} to ${P.firstProfit} · grant rules not yet checked`)}`);
 
-  // ---------------------------------------------------------------- the way there
-  add(14, "s-paper", `
-    <h2 data-m="t">What we prove, by when. <em>And what we do if not.</em></h2>
-    <p class="sl-sub ladder-from"><b>From today:</b> the proof of concept runs and ${String(K.NUMW[pass] || pass).toLowerCase()} checks pass on its code, on fictional patients. No doctor or clinic has tried it yet.</p>
-    <table class="sl-ladder"><thead><tr><th>By</th><th>Money</th><th>We want</th><th>To prove</th><th>Pass bar</th><th>If not</th></tr></thead><tbody>
-      ${P.gates.map((g, k) => `<tr${k ? "" : ' class="now"'}><td>${esc(g.by)}</td><td>${esc(g.money)}</td><td>${esc(g.goal)}</td><td><b>${esc(g.prove)}</b></td><td>${esc(g.bar)}</td><td>${esc(g.pivot)}</td></tr>`).join("")}
-    </tbody></table>
-    ${foot("Money, clinics: the five-year plan, assumed · bars set before each test · Goh et al. 2024; Dratsch et al. 2023")}`);
-  add(15, "s-paper2", `
-    <h2 data-m="t">Help us test <em>before we build.</em></h2>
-    <div class="sl-team" id="bpTeam"></div>
-    <div class="sl-ask">
-      <div><b>Five</b><span>clinic doctors or senior medical students, one hour each</span></div>
-      <div><b>Ten</b><span>people once lost for words at a Japanese clinic</span></div>
-      <div><b>One</b><span>clinical mentor who will tell us when we are wrong</span></div>
+  // ---------------------------------------------------------------- 10. risks and impact
+  add(15, "s-paper", `
+    <h2 data-m="t">The risks we heard, <em>and what we do about each.</em></h2>
+    <div class="sl-split" style="grid-template-columns:1.5fr .5fr;gap:40px;margin-top:14px">
+      <table class="sl-risk"><thead><tr><th>Risk</th><th>What we do</th></tr></thead><tbody>
+        <tr><td>No clinician on the team</td><td>No pilot and no ethics application without a clinical lead; we ask one mentor now.</td></tr>
+        <tr><td>The pilot tests Listen, not the second look</td><td>The 16 December test checks the second look first; if it fails, we sell Listen and the note alone.</td></tr>
+        <tr><td>A small, friendly pilot</td><td>The bar is set before the pilot; we report every clinic we asked, not only those that said yes.</td></tr>
+        <tr><td>Software can be a medical device</td><td>Start as a documentation tool; consult PMDA before the second look.</td></tr>
+        <tr><td>Patient data, a wrong translation</td><td>Consent in the patient's language; the security guideline; the doctor decides.</td></tr>
+        <tr><td>Money not yet checked</td><td>Read the JST and NEDO rules before applying; measure the cost of each visit in the pilot.</td></tr>
+      </tbody></table>
+      <div class="sl-impact"><div class="sl-k2">Impact, if it works ${UN}</div><ul class="sl-list">
+        <li>Patients understood in their own language</li><li>Fewer missed diagnoses</li><li>Doctors' hours kept for patients</li></ul></div>
     </div>
-    <p class="sl-thanks">Thank you. <span class="jp">ありがとうございました。</span></p>
-    ${foot("Mitate · Entrepreneurship Advanced 2026 · fictional patients only · not medical advice")}`);
+    <p class="sl-take" style="font-size:24px">Set the bar first, collect the data second, <em>show every result.</em></p>
+    ${foot("MHLW 2018 notice; PMDA 2026; MHLW security guideline 6.0 · thank you, ありがとうございました")}`);
 
   const NOTES = {
-    "Cover": "This is the business plan for Mitate, a second look for clinic doctors in Japan. Fifteen slides follow. Numbers marked assumed are planning assumptions that our tests will replace.",
-    "Contents": "Four parts: the need, the answer, the business, and the way there.",
-    "Executive summary": `Mitate listens to the patient in their own language and shows the doctor what must not be missed, the next question and the evidence. Our customers are Japan's general clinics, about a hundred and five thousand. We plan a subscription of ${n0(P.price)} yen a month, and about ${n0(P.trough)} million yen to reach an operating profit in ${P.firstProfit}. We start as a documentation tool that needs no approval.`,
+    "Cover": "This is the research-business plan for Mitate, a second look for clinic doctors in Japan, in the course's ten sections. Numbers marked assumed are planning assumptions that our tests will replace.",
+    "Contents": "Ten sections, one or two slides each: summary, problem and customer, solution and science, readiness and roadmap, market, business model, competition, team, money, and risks.",
+    "Executive summary": `Mitate listens to the patient in their own language and shows the doctor what must not be missed, the next question and the evidence. Our customers are Japan's general clinics, about a hundred and five thousand. We plan a subscription of ${n0(P.price)} yen a month, and about ${n0(P.trough)} million yen to reach an operating profit in ${P.firstProfit}. Today it runs on fictional patients only. We are raising ${n0(ask.m)} million yen in grants to prove that doctors use it, by December 2027.`,
     "Problem": "Diagnosis fails quietly. Four in five missed diagnoses in primary care began in the visit itself. In Japan about half of the malpractice claims against internists concern diagnosis.",
-    "Customers": "The doctor uses Mitate; the clinic pays monthly; cities pay for the language add-on. We start with clinics in western Tokyo that see many international students and workers. The people and segments are assumptions until our interviews confirm them.",
-    "Why now": "Doctors' overtime is capped since April 2024. Foreign residents are at a record. Most clinics are small, often one doctor. And the regulator drafted review points for generative-AI devices this September.",
+    "Customers": "The doctor uses Mitate; the clinic pays monthly; cities pay for the language add-on. We start with clinics in western Tokyo that see many international students and workers. We have no evidence from users yet: five doctors and five clinics by the sixteenth of December.",
     "Solution and value": "One screen: intake in the patient's language, possibilities each with its source, and the next question. The doctor gets a second look in seconds, the patient is understood, the clinic saves time, and the city gets equal access to care.",
-    "Product and proof of concept": "The core already runs in the browser: it reads six languages, searches the evidence and picks the next question. The checks on the code pass. Its clinical value is untested; doctors and patients come next.",
-    "Market": `There are ${n0(P.clinics)} general clinics in Japan. If one in a hundred pays ${n0(P.price)} yen a month, that is about ${n0(P.som / 1e6)} million yen a year. The shares and the price are our assumptions.`,
-    "Competition and edge": "Ubie leads AI intake in Japan. Imaging AI reads one kind of picture, and clinician tools from the United States follow US practice. Our edge is a design goal we still have to prove: the whole visit, in Japanese practice and the patient's language.",
+    "The science and our evidence": `Three pieces of research: reading symptoms across languages, finding the evidence with a cached clinic pack and retrieval, and choosing the next question by Bayes' rule and information gain. Our smallest evidence: in a simulation of two thousand fictional patients, after two questions the right cause came first for ${E.d.best} in a hundred, against ${E.d.form} with a fixed form. The patients are built from the model's own numbers, and every method ends at the same accuracy, so this is a lead, not proof.`,
+    "Technology readiness": "On the European scale of technology readiness we are at level three: an experimental proof of concept. The December test with five doctors brings level four. Listen in three real clinics by December 2027 is level seven for Listen. The clinical study and approval are levels eight and nine.",
+    "Roadmap and milestones": `Every row has a date, the money, what we want, what it proves, a pass bar set before the test, and what we do if we miss it. By the sixteenth of December, three tests. By the end of 2027, two of the three pilot clinics should agree to pay. By the end of 2028, thirty clinics paying about ${n0(P.price)} yen a month, each won for ${n0(P.cac)} yen or less. By 2030, the clinical study and running costs covered from ${n0(P.breakeven)} clinics.`,
+    "Market and why now": `There are ${n0(P.clinics)} general clinics in Japan. If one in a hundred pays ${n0(P.price)} yen a month, that is about ${n0(P.som / 1e6)} million yen a year. The shares and the price are our assumptions. Why now: doctors' overtime is capped, foreign residents are at a record, most clinics are small, and the regulator drafted review points for generative-AI devices this September.`,
     "Business model": `Three tiers. Listen at ${n0(P.listen)} yen a month needs no approval. Second look at ${n0(P.second)} yen adds evidence and the next question. Diagnosis comes after approval. A clinic brings about ${n0(P.gpClinic)} yen of gross profit a year, and the cost of winning it is earned back in ${P.payback} months.`,
     "Go to market": "First clinics near universities and factories in western Tokyo, then cities with many foreign residents, then every clinic through its record vendor. Our first customer will come from someone who already trusts us: a medical association or a record vendor.",
-    "Operations and rules": "We work with clinic doctors, medical associations, record vendors and interpreter services. We curate the clinic cache and test safety language by language. In Japan the doctor diagnoses and decides; software can be a medical device; health data follows the security guideline.",
-    "Financial plan": `A five-year plan, every number assumed. Three pilot clinics in 2027, then thirty, a hundred and fifty, four hundred and fifty, and about a thousand clinics by 2031. Running costs are covered at about ${n0(P.breakeven)} clinics; the first operating profit comes in ${P.firstProfit}, when winning new clinics slows.`,
-    "Funding": `About ${n0(P.trough)} million yen in three rounds, and each round buys one proof. Grants pay for the pilot and prove that doctors use it in real visits. The seed round proves that clinics pay and that we can win them. The Series A proves, in a clinical study, that it helps in real visits, and that the business scales. About ${frac(P.teamShare)} pays the team; about ${frac(1 - P.teamShare)} wins clinics.`,
-    "Milestones and risks": `Where we start: the proof of concept runs and its checks pass, but no doctor or clinic has tried it yet. By the sixteenth of December, three tests: does the next question change a doctor's plan, who sells software to clinics, and will a clinician advise us. By the end of 2027, two of the three pilot clinics should agree to pay. By the end of 2028, thirty clinics paying about ${n0(P.price)} yen a month, each won for ${n0(P.cac)} yen or less. By 2030, the clinical study and running costs covered from ${n0(P.breakeven)} clinics. Every bar is set before the test, and every row says what we do if we miss it.`,
-    "Team and ask": "Three of us today; the fourth seat is for a clinician. We ask for five doctors or senior medical students for an hour each, ten people who were once lost for words at a clinic, and one clinical mentor. Thank you."
+    "Competition, advantage and IP": "Ubie leads AI intake in Japan. Imaging AI reads one kind of picture, and clinician tools from the United States follow US practice. Our edge is a design goal we still have to prove. We have filed no IP; the methods are public, and what we would own is the curated clinic pack, the safety tests per language, and the code.",
+    "Team and partners": "Three of us today; the fourth seat is for a clinical lead, and no pilot starts without one. We ask for five doctors or senior medical students for an hour each, ten people who were once lost for words at a clinic, and one clinical mentor. No adviser or partner has agreed yet.",
+    "Financial plan": `A five-year plan, every number assumed. Three pilot clinics in 2027, then thirty, a hundred and fifty, four hundred and fifty, and about a thousand clinics by 2031. The cost of each visit is not yet measured, so the margin is an assumption too. Running costs are covered at about ${n0(P.breakeven)} clinics; the first operating profit comes in ${P.firstProfit}.`,
+    "Funding and the ask": `We are raising ${n0(ask.m)} million yen from university and national proof-of-concept grants, JST and NEDO, to run Listen in three clinics, free and with ethics approval, by December 2027. It proves to the seed investors, a university-linked fund and angels, that doctors use it in real visits. The bar: two of the three clinics agree to pay ${n0(P.listen)} yen a month. If not, we do not ask them for the ${n0(seed.m)} million; we sell the language add-on to cities first. We have not yet checked the grant rules.`,
+    "Risks and impact": "Six risks we heard in class, each with what we do: no clinician yet, a pilot that tests Listen rather than the second look, a small friendly pilot, the device rules, patient data and translation, and money we have not checked. If it works, patients are understood in their own language, fewer diagnoses are missed, and doctors keep their hours for patients; all of that is untested. Our rule: set the bar first, collect the data second, show every result. Thank you."
   };
 
   // ---------------------------------------------------------------- mount
-  window.MitatePlanDeck = K.mount({ id: "bp", SL: S, NOTES, pg: "MITATE · BUSINESS PLAN", label: "Business plan deck", store: "mitate-bp-motion",
-    sections: S.map(([t]) => { const k = NAMES.indexOf(t) + 1; return k ? PARTS.find(([, a, b]) => k >= a && k <= b)[0] : "Opening"; }),
+  window.MitatePlanDeck = K.mount({ id: "bp", SL: S, NOTES, pg: "MITATE · BUSINESS PLAN", label: "Research-business plan deck", store: "mitate-bp-motion",
+    sections: S.map(([t]) => { const k = NAMES.indexOf(t) + 1; return k ? `${secOf(k) + 1}. ${SECS[secOf(k)][0]}` : "Opening"; }),
     before(slides) {
       const T = K.team();
       $("bpNames").textContent = T.map(t => t[1]).filter(Boolean).join(" · ") || "Team Mitate";
       $("bpTeam").innerHTML = T.map(([r, n, w]) => `<div><i>${esc(r)}</i><b>${esc(n || "We are looking")}</b><span>${esc(w)}</span></div>`).join("");
-      if ($("bpTitle")) $("bpTitle").innerHTML = `The business plan. <em>Fifteen slides, one plan.</em>`;
+      if ($("bpTitle")) $("bpTitle").innerHTML = `The research-business plan. <em>Ten sections, fifteen slides.</em>`;
     } });
 })();

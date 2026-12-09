@@ -837,6 +837,32 @@ html.deck-vt .slide { transition: none; }
 .sl-ladder th:nth-child(1) { width: 9%; } .sl-ladder th:nth-child(2) { width: 13%; } .sl-ladder th:nth-child(3) { width: 21%; }
 .sl-ladder th:nth-child(4) { width: 18%; } .sl-ladder th:nth-child(5) { width: 24%; } .sl-ladder th:nth-child(6) { width: 15%; }
 .bp-links { margin-top: 4px; }
+/* research-business plan: ten sections in the contents, why now, the ask, risks */
+.sl-toc10 { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 56px; border-top: 1px solid currentColor; }
+.sl-toc10 li { display: grid; grid-template-columns: 34px 1fr auto; column-gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--hair); }
+.sl-toc10 .s { font: 500 14px/1 var(--mono); color: var(--accent); }
+.sl-toc10 b { font: 400 22px/1.15 var(--serif); }
+.sl-toc10 small { grid-column: 2; font-size: 13.5px; line-height: 1.3; color: var(--grey); margin-top: 2px; }
+.sl-toc10 .pp { grid-column: 3; grid-row: 1; display: flex; gap: 10px; font: 500 13px/1 var(--mono); color: var(--grey); }
+.sl-why { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; border-top: 1px solid currentColor; }
+.sl-why li { padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 14px; line-height: 1.35; color: var(--ink2); }
+.sl-why b { display: block; font: 400 19px/1.15 var(--serif); color: var(--ink); margin-bottom: 2px; }
+.sl-cols.sl-cols-plain { margin-top: 26px; } .sl-cols-plain b { font-size: 26px; margin-top: 2px; } .sl-cols-plain li { font-size: 15.5px; padding: 7px 0; }
+.sl-ask4 { display: grid; grid-template-columns: 1fr 1fr .8fr 1.35fr; gap: 28px; margin-top: 24px; border-top: 3px solid var(--accent2); }
+.sl-ask4 > div { padding-top: 14px; display: grid; gap: 6px; align-content: start; }
+.sl-ask4 i { font: normal 600 11.5px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--nightGrey); }
+.sl-ask4 b { font: 400 36px/1.05 var(--serif); color: var(--nightText); } .sl-ask4 b.acc { color: var(--accent2); }
+.sl-ask4 > div:last-child b { font-size: 28px; }
+.sl-ask4 span { font-size: 15px; line-height: 1.4; color: #CFC8BC; }
+.sl-bar { margin: 18px 0 0; font: 400 16.5px/1.45 var(--sans); color: #CFC8BC; max-width: 1080px; } .sl-bar b { color: var(--accent2); font-weight: 600; }
+.sl-stages.sl-stages-sm { margin-top: 22px; gap: 30px; } .sl-stages-sm > div { gap: 4px; padding-top: 14px; } .sl-stages-sm b { font-size: 34px; }
+.sl-stages-sm .pv { font-size: 19px; margin-top: 4px; } .sl-stages .now i, .sl-stages .now b { color: var(--accent2); }
+.sl-risk { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 14.5px/1.32 var(--sans); color: var(--ink2); }
+.sl-risk th { font: 600 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--grey); text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--ink); }
+.sl-risk th:first-child { width: 37%; }
+.sl-risk td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.sl-risk td:first-child { font: 400 18px/1.15 var(--serif); color: var(--ink); }
+.sl-impact .sl-k2 { color: var(--accent); margin-bottom: 10px; line-height: 1.5; } .sl-impact .sl-list li { grid-template-columns: 1fr; font: 400 19px/1.2 var(--serif); color: var(--ink); }
 
 /* ---------------------------------------------------------------- narrow screens */
 @media (max-width: 1100px) {
@@ -941,6 +967,11 @@ html.deck-vt .slide { transition: none; }
 .qv-m li span + span { font: 500 12.5px/1.5 var(--mono); text-align: right; color: var(--ink); white-space: nowrap; }
 .qv-m li span:last-child { color: var(--indigo); }
 #plan .kill { margin-top: 44px; }
+@media (min-width: 1101px) {
+  .qv.qv5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .qv5 > div:nth-child(n) { padding-left: 20px; border-left: 1px solid var(--hair); }
+  .qv5 > div:nth-child(5n+1) { padding-left: 0; border-left: 0; }
+}
 @media (max-width: 1100px) {
   .qv, .qv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qv > div:nth-child(n) { padding-left: 20px; border-left: 1px solid var(--hair); }

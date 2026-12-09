@@ -104,7 +104,8 @@ M = {
 
 # the site quotes the same values in its quick view (section 12·b) and calculator
 site = (HERE.parent / "site" / "index.html").read_text(encoding="utf-8")
-for s in [f"{breakeven} clinics", f"¥{som / 1e6:.0f} million", f"{payback} months", f"¥{tam / 1e9:.1f} billion", f"{CLINICS:,}"]:
+for s in [f"{breakeven} clinics", f"¥{som / 1e6:.0f} million", f"{payback} months", f"¥{tam / 1e9:.1f} billion", f"{CLINICS:,}",
+          f"raising ¥{stages[0][2]:.0f} million in grants", f"about ¥{round(trough, -1):.0f} million in three rounds", f"{target:,} in {YEARS[-1]}"]:
     assert s in site, f"site/index.html does not quote {s}"
 print("numbers.tex written;", len(M), "values; site agrees")
 

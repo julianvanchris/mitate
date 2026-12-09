@@ -4,9 +4,11 @@
     python tools/export_deck.py plan       # the business plan deck: static/Mitate_Business_Plan_Deck.pdf and .pptx
 
 PDF: headless Chrome prints the deck in print mode (#print-deck), one 1280 × 720 page per slide, the site's own fonts.
-PowerPoint: the same print layout, re-laid out with Office fonts (Cambria, Calibri, Consolas, Yu Mincho, Yu Gothic) so every
-text block keeps its position and wraps the way PowerPoint will; text becomes editable text boxes, pictures (charts, plates,
-diagrams, the QR code) become images at twice the resolution, and the speaker notes come from deck.js. tools/make_pptx.js
+PowerPoint: the same print layout, re-laid out with Office fonts (Cambria, Calibri, Consolas, Yu Mincho, Yu Gothic). Each slide's
+background is the browser's own drawing of the slide with its text hidden (rules, table lines, tag outlines); on it, every text
+block is an editable text box at the browser's position with the browser's line breaks (no re-wrapping in PowerPoint);
+pictures (charts, plates, diagrams, the QR code) are images at twice the resolution; speaker notes come from the deck script.
+A render of each slide with its text, in the Office fonts, goes to %TEMP%/mitate_ref_<deck>/ for tools/check_layout.py. tools/make_pptx.js
 (pptxgenjs) writes the file. Chrome: CHROME env var, else the usual Windows path. Node: pptxgenjs on NODE_PATH."""
 import base64
 import json
@@ -58,28 +60,51 @@ EXTRACT = r"""
       const cs = getComputedStyle(el);
       if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) return;
       let group = [], nodes = [];
+      // the browser's own line breaks, kept as U+2028, so PowerPoint never re-wraps a line (text boxes do not wrap)
+      const lined = () => {
+        const lhHalf = (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2) / 2, rg = document.createRange(), out = [];
+        let top = null;
+        for (const g of group) {
+          if (g.br) { out.push({ ...runOf(" ", g.el), text: "\u2028" }); top = null; continue; }
+          const t = g.node.textContent; let buf = "";
+          for (let i = 0; i < t.length; i++) {
+            if (/\s/.test(t[i])) { buf += " "; continue; }
+            rg.setStart(g.node, i); rg.setEnd(g.node, i + 1);
+            const r = rg.getClientRects(), y = r.length ? r[0].top : top;
+            if (top === null) top = y; else if (y > top + lhHalf) { buf = buf.replace(/ +$/, "") + "\u2028"; top = y; }
+            buf += t[i];
+          }
+          out.push(runOf(buf, g.el));
+        }
+        return out;
+      };
       const flush = () => {
-        if (group.some(r => r.text.trim())) {
+        if (group.some(g => g.node && g.node.textContent.trim())) {
+          group = lined();
           const rg = document.createRange(); rg.setStartBefore(nodes[0]); rg.setEndAfter(nodes[nodes.length - 1]);
           const rects = [...rg.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
           if (rects.length) {
             const x0 = Math.min(...rects.map(r => r.left)), y0 = Math.min(...rects.map(r => r.top)), x1 = Math.max(...rects.map(r => r.right)), y1 = Math.max(...rects.map(r => r.bottom));
             const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
             // join runs, collapse white space as the browser does
-            const runs = []; group.forEach(r => { const t = r.text.replace(/\s+/g, " "); if (!t) return; const last = runs[runs.length - 1];
+            const runs = []; group.forEach(r => { const t = r.text.replace(/[ \t\n\r\f]+/g, " ").replace(/ *\u2028 */g, "\u2028"); if (!t) return; const last = runs[runs.length - 1];
               if (last && last.font === r.font && last.size === r.size && last.color === r.color && last.bold === r.bold && last.italic === r.italic) last.text += t; else runs.push({ ...r, text: t }); });
-            if (runs.length) { runs[0].text = runs[0].text.replace(/^ /, ""); runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/ $/, ""); }
-            boxes.push({ x: x0 - sb.left, y: y0 - sb.top, w: x1 - x0, h: y1 - y0, align: cs.textAlign, lh, lines: Math.round((y1 - y0) / lh), runs, title: !!el.closest("h2"), m: mname(nodes[0].nodeType === 1 ? nodes[0] : nodes[0].parentElement) });
+            runs.forEach((r, k) => { const nx = runs[k + 1]; if (!nx) return;
+              if (r.text.endsWith(" ") && nx.text.startsWith("\u2028")) r.text = r.text.slice(0, -1);
+              if (r.text.endsWith("\u2028") && nx.text.startsWith(" ")) nx.text = nx.text.slice(1); });
+            if (runs.length) { runs[0].text = runs[0].text.replace(/^[ \u2028]+/, ""); runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/[ \u2028]+$/, ""); }
+            const lines = 1 + runs.reduce((a, r) => a + (r.text.match(/\u2028/g) || []).length, 0);
+            boxes.push({ x: x0 - sb.left, y: y0 - sb.top, w: x1 - x0, h: y1 - y0, align: cs.textAlign, lh, lines, runs, title: !!el.closest("h2"), m: mname(nodes[0].nodeType === 1 ? nodes[0] : nodes[0].parentElement) });
           }
         }
         group = []; nodes = [];
       };
       const inline = (node, parentEl) => {
-        if (node.nodeType === 3) { if (node.textContent) { group.push(runOf(node.textContent, parentEl)); nodes.push(node); } return; }
+        if (node.nodeType === 3) { if (node.textContent) { group.push({ node, el: parentEl }); nodes.push(node); } return; }
         if (node.nodeType !== 1 || inPic(node)) return;
         const ns = getComputedStyle(node);
         if (ns.display === "none") return;
-        if (node.tagName === "BR") { group.push({ ...runOf(" ", parentEl), text: "\n" }); nodes.push(node); return; }
+        if (node.tagName === "BR") { group.push({ br: true, el: parentEl }); nodes.push(node); return; }
         if (ns.display === "inline") { node.childNodes.forEach(c => inline(c, node)); if (!node.childNodes.length) { nodes.push(node); } return; }
         flush(); walk(node);
       };
@@ -159,6 +184,19 @@ def main():
                                                            "clip": {"x": top[0] + p["x"], "y": top[1] + p["y"], "width": p["w"], "height": p["h"], "scale": 1}})
                 f = pics / f"s{s['i']:02d}_{k}.png"
                 f.write_bytes(base64.b64decode(shot["data"])); p["file"] = str(f)
+        # the background of every slide: rules, table lines, tag outlines and fills, as the browser draws them, text hidden
+        ref = Path(tempfile.gettempdir()) / f"mitate_ref_{which}"; ref.mkdir(exist_ok=True)
+        BG = (".pptx-bg .slide, .pptx-bg .slide * { -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }"
+              f" .pptx-bg .slide :is({PICS}), .pptx-bg .slide .sl-lens, .pptx-bg .slide .sl-ghost {{ visibility: hidden !important; }}")
+        js(ws, f"(() => {{ const s = document.createElement('style'); s.id = 'pptxbg'; s.textContent = {json.dumps(BG)}; document.head.appendChild(s); }})()")
+        for bg in (False, True):
+            js(ws, f"document.body.classList.toggle('pptx-bg', {'true' if bg else 'false'})"); js(ws, "new Promise(r => setTimeout(r, 300))", True)
+            for s in spec:
+                top = js(ws, f"(() => {{ const r = document.querySelectorAll('#{C['id']}Stage .slide')[{s['i']}].getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY]; }})()")
+                shot = cdp(ws, "Page.captureScreenshot", {"format": "png", "captureBeyondViewport": True, "clip": {"x": top[0], "y": top[1], "width": 1280, "height": 720, "scale": 1}})
+                f = (pics / f"bg{s['i']:02d}.png") if bg else (ref / f"s{s['i'] + 1:02d}.png")
+                f.write_bytes(base64.b64decode(shot["data"]))
+                if bg: s["bg"] = str(f)
         (tmp / "spec.json").write_text(json.dumps({"title": C["title"], "slides": spec}, ensure_ascii=False), encoding="utf-8")
         ws.close()
     finally:
