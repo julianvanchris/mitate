@@ -60,6 +60,34 @@ assert round(trough, 1) == 140.2 and first_profit == 2031
 assert [s[2] for s in stages] == [10, 30, 100] and sum(s[2] for s in stages) == round(trough, -1) == 140
 assert round(spend_team / (spend_team + spend_acq), 2) == 0.64
 
+# the proof ladder for investors (business plan deck, slides 13 and 14): what each round must prove, by when, the bar it
+# must clear and what we do if it does not. Money and clinic counts are the projection's; the bars reuse the plan's own
+# assumptions (Listen price, average price, cost to win a clinic, break-even), so a passed gate turns an assumption into
+# a measurement. The bars are ours, set before the tests.
+assert [r["clinics"] for r in rows] == [3, 30, 150, 450, target] and TARGET_SHARE == 0.01
+assert rows[2]["clinics"] < breakeven <= rows[3]["clinics"]        # running costs covered inside the Series A years
+assert [s[1] for s in stages] == ["2027", "2028", "2029 to 2030"] and first_profit == 2031
+gates = [
+    dict(by="16 Dec 2026", money="No money", goal="Three tests: five doctors, five clinics, one adviser",
+         prove="The next question changes a doctor's plan",
+         bar="A plan changes in one of six cases, the planted error is caught, a clinic names who sells to it",
+         pivot="Sell the intake and the note alone"),
+    dict(by="Dec 2027", money=f"{stages[0][0]}, ¥{stages[0][2]:.0f} million", goal="Listen in three clinics, free, with ethics approval",
+         prove="Doctors use it in real visits", bar=f"Two of the three clinics agree to pay ¥{LISTEN:,} a month",
+         pivot="Sell the language add-on to cities first"),
+    dict(by="Dec 2028", money=f"{stages[1][0]}, ¥{stages[1][2]:.0f} million",
+         goal="Thirty paying clinics; Second look in the pilot clinics; PMDA consulted",
+         prove="Clinics pay, and we can win them", bar=f"¥{PRICE:,} a month on average; a clinic won for ¥{CAC:,} or less",
+         pivot="Sell only through record vendors"),
+    dict(by="Dec 2030", money=f"{stages[2][0]}, ¥{stages[2][2]:.0f} million",
+         goal=f"{rows[3]['clinics']} clinics; the clinical study; application as device software",
+         prove="It helps in real visits, and it scales",
+         bar=f"Running costs covered from {breakeven} clinics; the study's endpoint agreed with PMDA",
+         pivot="Stay a support tool, not a diagnosis"),
+    dict(by=str(first_profit), money="No new money", goal=f"{target:,} clinics, one in a hundred",
+         prove="The business stands on its own", bar="The first operating profit", pivot=""),
+]
+
 Y = r"\textyen"
 M = {
     "Clinics": f"{CLINICS:,}", "SpecClinics": f"{spec:,}", "TargetClinics": f"{target:,}",
@@ -87,7 +115,7 @@ P = dict(clinics=CLINICS, foreign=FOREIGN, ubie=UBIE, listen=LISTEN, second=SECO
          som=som, gpClinic=gp_clinic, payback=payback, breakeven=breakeven,
          rows=[{k: round(v, 1) if isinstance(v, float) else v for k, v in r.items()} for r in rows],
          trough=round(trough, -1), firstProfit=first_profit, stages=[dict(name=n, when=w, m=v) for n, w, v in stages],
-         teamShare=round(spend_team / (spend_team + spend_acq), 2))
+         teamShare=round(spend_team / (spend_team + spend_acq), 2), gates=gates)
 (HERE.parent / "site" / "plannum.js").write_text(
     "/* written by plan/plan_numbers.py with asserts; do not edit. Planning assumptions except clinics, foreign, ubie. */\n"
     f"window.MITATE_PLAN = {json.dumps(P)};\n", encoding="utf-8")

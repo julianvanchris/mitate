@@ -81,9 +81,9 @@
       rows.map(n => { const p = D.COMP.find(x => x.n === n); return `<tr class="${p.us ? "us" : ""}"><td>${esc(n)}</td>${cols.map(c => `<td>${dot(p.v[c], p.us)}</td>`).join("")}</tr>`; }).join("") + `</tbody></table>`;
   }
   function timeline() {
-    const st = [["Dec 2026", "Pitch, Wizard of Oz"], ["2027", "Listen pilot"], ["2027 to 2028", "Second look"], ["2028 to 2029", "Clinical study"], ["2029 on", "Diagnosis, at scale"]];
+    const st = [["Dec 2026", "Three tests"], ["2027", "Listen pilot"], ["2028", "Second look"], ["2029 to 2030", "Clinical study"], ["2031 on", "Diagnosis, at scale"]];
     const W = 1120, H = 200, x0 = 20, x1 = W - 40;
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Roadmap from the pitch in December 2026 to approved diagnosis from 2029">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Roadmap from the pitch in December 2026 to approved diagnosis from 2031">`;
     s += `<path class="draw" pathLength="1" d="M${x0} 60H${x1}" stroke="#EDE8DF" stroke-width="1.4"/>`;
     st.forEach(([w, t], i) => {
       const x = x0 + (x1 - x0) * i / (st.length - 1);

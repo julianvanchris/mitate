@@ -825,6 +825,17 @@ html.deck-vt .slide { transition: none; }
 .sl-stages b { font: 400 50px/1 var(--serif); }
 .sl-stages em { font: italic 400 24px/1.1 var(--serif); color: var(--nightGrey); }
 .sl-stages span { font-size: 16px; line-height: 1.45; color: #CFC8BC; }
+.sl-stages .pv { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--nightHair); font: italic 400 22px/1.15 var(--serif); color: var(--accent2); }
+.sl-stages .pv small { display: block; font: normal 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--nightGrey); }
+.ladder-from { max-width: none; font-size: 17px; margin-top: 10px; } .ladder-from b { color: var(--accent); font-weight: 600; }
+.sl-ladder { width: 100%; border-collapse: collapse; margin-top: 18px; table-layout: fixed; font: 400 14.5px/1.3 var(--sans); color: var(--ink2); }
+.sl-ladder th { font: 600 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--grey); text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--ink); }
+.sl-ladder td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.sl-ladder td:first-child { font: 500 13px/1.3 var(--mono); color: var(--ink); white-space: nowrap; }
+.sl-ladder td b { font: 400 18px/1.15 var(--serif); color: var(--ink); }
+.sl-ladder tr.now td:first-child, .sl-ladder tr.now td b { color: var(--accent); }
+.sl-ladder th:nth-child(1) { width: 9%; } .sl-ladder th:nth-child(2) { width: 13%; } .sl-ladder th:nth-child(3) { width: 21%; }
+.sl-ladder th:nth-child(4) { width: 18%; } .sl-ladder th:nth-child(5) { width: 24%; } .sl-ladder th:nth-child(6) { width: 15%; }
 .bp-links { margin-top: 4px; }
 
 /* ---------------------------------------------------------------- narrow screens */

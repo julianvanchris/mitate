@@ -248,32 +248,26 @@
     </div>
     ${foot("Assumed: price, margin, cost to win a clinic and team cost, as on slide 09 · the clinical study is not yet sized")}`);
   add(13, "s-dark", `
-    <h2 data-m="t">About ${mil(P.trough)} <em>to reach a profit, in three steps.</em></h2>
-    <div class="sl-stages">
-      <div><i>${P.stages[0].when}</i><b>${mil(P.stages[0].m)}</b><em>${P.stages[0].name}</em><span>The Listen pilot in three clinics, with ethics approval. University and national proof-of-concept programmes (JST, NEDO).</span></div>
-      <div><i>${P.stages[1].when}</i><b>${mil(P.stages[1].m)}</b><em>${P.stages[1].name}</em><span>Listen in thirty clinics; a clinical lead joins. A university-linked venture fund and angels.</span></div>
-      <div><i>${P.stages[2].when}</i><b>${mil(P.stages[2].m)}</b><em>${P.stages[2].name}</em><span>Second look, the clinical study and the PMDA consultation; hundreds of clinics. Venture capital.</span></div>
+    <h2 data-m="t">About ${mil(P.trough)}, three rounds. <em>Each buys a proof.</em></h2>
+    <div class="sl-stages">${[
+      "The Listen pilot in three clinics, with ethics approval. From university and national proof-of-concept programmes (JST, NEDO).",
+      "Thirty paying clinics, the Second look in the pilot clinics, a clinical lead. From a university-linked venture fund and angels.",
+      "The clinical study, the device application, hundreds of clinics. From venture capital."].map((w, k) => {
+        const s = P.stages[k], g = P.gates[k + 1];
+        return `<div><i>${s.when}</i><b>${mil(s.m)}</b><em>${s.name}</em><span>${w}</span><p class="pv"><small>Proves</small>${esc(g.prove)}</p></div>`;
+      }).join("")}
     </div>
-    <div class="sl-pic" style="margin-top:30px">${useBar()}</div>
-    ${foot("Amounts: the plan's losses to the nearest ¥10 million, assumed · routes: course Session 3 (NEDO, JST, a TUAT-linked fund)")}`);
+    <div class="sl-pic" style="margin-top:26px">${useBar()}</div>
+    ${foot("Amounts: the plan's losses, nearest ¥10 million, assumed · bars: next slide · routes: course Session 3")}`);
 
   // ---------------------------------------------------------------- the way there
-  add(14, "s-dark", `
-    <h2 data-m="t">Earn trust in steps. <em>Test the riskiest first.</em></h2>
-    <div class="sl-pic" style="margin-top:6px">${K.timeline()}</div>
-    <div class="sl-split" style="margin-top:0;gap:48px">
-      <ul class="sl-list">
-        <li><i>P</i>The next question changes the doctor's plan<small>riskiest: five doctors, six fictional cases each, by 16 December</small></li>
-        <li><i>D</i>Clinics buy through someone they already trust<small>ask five clinics near campus who sold them their software</small></li>
-        <li><i>T</i>A clinician must join before any pilot<small>ask the doctors in our tests to advise us</small></li>
-      </ul>
-      <ul class="sl-list">
-        <li><i>01</i>Doctors may not benefit from a chatbot<small>we design the hand-off and test it before we code</small></li>
-        <li><i>02</i>Trusting the machine too much<small>doctor-first mode; a planted error in every test</small></li>
-        <li><i>03</i>Clinics may not pay<small>start with the time saved: the intake and the note</small></li>
-      </ul>
-    </div>
-    ${foot("Hypotheses: team, product, distribution, side by side (course, Day 3) · risks: Goh et al. 2024; Dratsch et al. 2023")}`);
+  add(14, "s-paper", `
+    <h2 data-m="t">What we prove, by when. <em>And what we do if not.</em></h2>
+    <p class="sl-sub ladder-from"><b>From today:</b> the proof of concept runs and ${String(K.NUMW[pass] || pass).toLowerCase()} checks pass on its code, on fictional patients. No doctor or clinic has tried it yet.</p>
+    <table class="sl-ladder"><thead><tr><th>By</th><th>Money</th><th>We want</th><th>To prove</th><th>Pass bar</th><th>If not</th></tr></thead><tbody>
+      ${P.gates.map((g, k) => `<tr${k ? "" : ' class="now"'}><td>${esc(g.by)}</td><td>${esc(g.money)}</td><td>${esc(g.goal)}</td><td><b>${esc(g.prove)}</b></td><td>${esc(g.bar)}</td><td>${esc(g.pivot)}</td></tr>`).join("")}
+    </tbody></table>
+    ${foot("Money, clinics: the five-year plan, assumed · bars set before each test · Goh et al. 2024; Dratsch et al. 2023")}`);
   add(15, "s-paper2", `
     <h2 data-m="t">Help us test <em>before we build.</em></h2>
     <div class="sl-team" id="bpTeam"></div>
@@ -300,8 +294,8 @@
     "Go to market": "First clinics near universities and factories in western Tokyo, then cities with many foreign residents, then every clinic through its record vendor. Our first customer will come from someone who already trusts us: a medical association or a record vendor.",
     "Operations and rules": "We work with clinic doctors, medical associations, record vendors and interpreter services. We curate the clinic cache and test safety language by language. In Japan the doctor diagnoses and decides; software can be a medical device; health data follows the security guideline.",
     "Financial plan": `A five-year plan, every number assumed. Three pilot clinics in 2027, then thirty, a hundred and fifty, four hundred and fifty, and about a thousand clinics by 2031. Running costs are covered at about ${n0(P.breakeven)} clinics; the first operating profit comes in ${P.firstProfit}, when winning new clinics slows.`,
-    "Funding": `About ${n0(P.trough)} million yen in three steps: grants for the pilot, a seed round for thirty clinics, and a Series A for the second look and the clinical study. About ${frac(P.teamShare)} pays the team; about ${frac(1 - P.teamShare)} wins clinics.`,
-    "Milestones and risks": "Wizard of Oz this month, a documentation pilot in 2027, then the second look, a clinical study and an application as medical device software. We test the riskiest hypothesis first: does the next question change the doctor's plan?",
+    "Funding": `About ${n0(P.trough)} million yen in three rounds, and each round buys one proof. Grants pay for the pilot and prove that doctors use it in real visits. The seed round proves that clinics pay and that we can win them. The Series A proves, in a clinical study, that it helps in real visits, and that the business scales. About ${frac(P.teamShare)} pays the team; about ${frac(1 - P.teamShare)} wins clinics.`,
+    "Milestones and risks": `Where we start: the proof of concept runs and its checks pass, but no doctor or clinic has tried it yet. By the sixteenth of December, three tests: does the next question change a doctor's plan, who sells software to clinics, and will a clinician advise us. By the end of 2027, two of the three pilot clinics should agree to pay. By the end of 2028, thirty clinics paying about ${n0(P.price)} yen a month, each won for ${n0(P.cac)} yen or less. By 2030, the clinical study and running costs covered from ${n0(P.breakeven)} clinics. Every bar is set before the test, and every row says what we do if we miss it.`,
     "Team and ask": "Three of us today; the fourth seat is for a clinician. We ask for five doctors or senior medical students for an hour each, ten people who were once lost for words at a clinic, and one clinical mentor. Thank you."
   };
 
