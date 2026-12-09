@@ -856,6 +856,12 @@ html.deck-vt .slide { transition: none; }
 .sl-ask4 span { font-size: 15px; line-height: 1.4; color: #CFC8BC; }
 .sl-bar { margin: 18px 0 0; font: 400 16.5px/1.45 var(--sans); color: #CFC8BC; max-width: 1080px; } .sl-bar b { color: var(--accent2); font-weight: 600; }
 .sl-stages.sl-stages-sm { margin-top: 22px; gap: 30px; } .sl-stages-sm > div { gap: 4px; padding-top: 14px; } .sl-stages-sm b { font-size: 34px; }
+.sl-seq { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; border-top: 1px solid var(--nightHair); }
+.sl-seq li { padding-top: 12px; display: grid; gap: 5px; align-content: start; }
+.sl-seq i { font: normal 500 11.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--nightGrey); }
+.sl-seq b { font: 400 28px/1.05 var(--serif); color: var(--nightText); }
+.sl-seq span { font-size: 14.5px; line-height: 1.4; color: #CFC8BC; }
+.sl-seq .key { border-top: 3px solid var(--accent2); margin-top: -2px; } .sl-seq .key i, .sl-seq .key b { color: var(--accent2); }
 .sl-stages-sm .pv { font-size: 19px; margin-top: 4px; } .sl-stages .now i, .sl-stages .now b { color: var(--accent2); }
 .sl-risk { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 14.5px/1.32 var(--sans); color: var(--ink2); }
 .sl-risk th { font: 600 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--grey); text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--ink); }

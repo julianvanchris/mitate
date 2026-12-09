@@ -41,7 +41,7 @@
   // the proof of concept's smallest evidence: fictional patients drawn from its own model, right cause first after two questions
   const at2 = k => ({ best: Math.round(100 * SIM[k].best.curve[2]), form: Math.round(100 * SIM[k].all.curve[2]) });
   const E = { d: at2("dizzy"), f: at2("fever"), same: ["dizzy", "fever"].every(k => Math.abs(SIM[k].best.right - SIM[k].all.right) < 0.005) };
-  const ask = P.stages[0], gate = P.gates[1], seed = P.stages[1];
+  const ask = P.stages[0], gate = P.gates[1], seed = P.stages[1], G = P.grants;
 
   // ---------------------------------------------------------------- pictures made for the plan
   function money() {         // revenue and costs a year (bars, up) and the cash we have used (area, down): all assumed
@@ -125,7 +125,7 @@
       <div><b>${yen(P.price)}</b><span>a month per clinic, a subscription ${AS}</span></div>
       <div><b>${mil(P.trough)}</b><span>to reach an operating profit in ${P.firstProfit} ${AS}</span></div>
     </div>
-    <p class="sl-take" style="font-size:27px">We are raising ${mil(ask.m)} in grants <em>to prove that doctors use it, by December 2027.</em></p>
+    <p class="sl-take" style="font-size:27px">We are raising ${mil(ask.m)} in grants in spring 2027, <em>then proving in three clinics, by December, that doctors use it.</em></p>
     ${foot("Sources: MHLW 2025; Singh et al. 2013 · price, funding and the plan are assumptions")}`);
 
   // ---------------------------------------------------------------- 2. problem and customer
@@ -193,7 +193,7 @@
     <div class="sl-pic" style="margin-top:26px">${trl()}</div>
     <ul class="sl-list sl-list-3" style="margin-top:20px">
       <li><i>01</i>16 Dec 2026: level 4<small>five doctors read six fictional cases with Mitate; one suggestion is planted wrong</small></li>
-      <li><i>02</i>Dec 2027: level 7 for Listen<small>three real clinics, free, with ethics approval</small></li>
+      <li><i>02</i>Dec 2027: level 7 for Listen<small>three real clinics, July to December, once the grants arrive</small></li>
       <li><i>03</i>2030 to 2031: levels 8 and 9<small>the clinical study, the device application, then approval</small></li>
     </ul>
     ${foot("Levels: European Commission, Horizon 2020 annex G, 2014 · Mitate's levels are our reading")}`);
@@ -297,16 +297,22 @@
     </div>
     ${foot("Assumed: price, margin, cost to win a clinic and team cost, as on slide 09 · the clinical study is not yet sized")}`);
   add(14, "s-dark", `
-    <h2 data-m="t">We are raising ${mil(ask.m)}. <em>It proves that doctors use Mitate.</em></h2>
+    <h2 data-m="t">Grants first, then the pilot. <em>It proves that doctors use Mitate.</em></h2>
     <div class="sl-ask4">
-      <div><i>Raising</i><b class="acc">${mil(ask.m)}</b><span>from university and national proof-of-concept grants: JST, NEDO</span></div>
-      <div><i>To achieve</i><b>Three clinics</b><span>Listen in real visits, free, with ethics approval</span></div>
-      <div><i>By</i><b>${esc(gate.by)}</b><span>one year of real visits</span></div>
+      <div><i>Raising</i><b class="acc">${mil(ask.m)}</b><span>in grants, applied for in spring 2027; two calls give up to ${mil(P.grantFound)}, ${mil(ask.m - P.grantFound)} not yet found</span></div>
+      <div><i>To achieve</i><b>Three clinics</b><span>Listen in real visits, July to December, free, with ethics approval</span></div>
+      <div><i>By</i><b>${esc(gate.by)}</b><span>the pilot starts only once the money has arrived</span></div>
       <div><i>Proves, to whom</i><b>${esc(gate.prove)}</b><span>to the seed investors: a university-linked venture fund and angels</span></div>
     </div>
-    <p class="sl-bar"><b>Pass bar:</b> ${esc(gate.bar.charAt(0).toLowerCase() + gate.bar.slice(1))}. <b>If not:</b> we do not ask them; ${esc(gate.pivot.charAt(0).toLowerCase() + gate.pivot.slice(1))}.</p>
-    <div class="sl-stages sl-stages-sm">${P.stages.map((s, k) => `<div${k ? "" : ' class="now"'}><i>${esc(s.when)} · ${esc(s.name)}</i><b>${mil(s.m)}</b><p class="pv"><small>Proves</small>${esc(P.gates[k + 1].prove)}</p></div>`).join("")}</div>
-    ${foot(`The plan's losses, nearest ¥10 million, assumed; about ${mil(P.trough)} to ${P.firstProfit} · grant rules not yet checked`)}`);
+    <ol class="sl-seq">
+      <li><i>Now to 16 Dec 2026</i><b>No money</b><span>three free tests: five doctors, five clinics, one adviser</span></li>
+      <li><i>Jan to Mar 2027</i><b>Apply</b><span>${G.map(g => `${esc(g.name)}, up to ${mil(g.m)}`).join("; ")}</span></li>
+      <li><i>Apr to Jun 2027</i><b>Get ready</b><span>${esc(G[0].name)} money; ethics approval, a clinical lead, three clinics signed</span></li>
+      <li class="key"><i>Jul to Dec 2027</i><b>Pilot</b><span>${esc(G[1].name)} money; Listen in three clinics, six months, free</span></li>
+      <li><i>Dec 2027</i><b>Decide</b><span>bar passed: we ask seed investors for ${mil(seed.m)} in ${esc(seed.when)}</span></li>
+    </ol>
+    <p class="sl-bar"><b>Pass bar:</b> ${esc(gate.bar.charAt(0).toLowerCase() + gate.bar.slice(1))}. <b>If not:</b> we do not ask them; ${esc(gate.pivot.charAt(0).toLowerCase() + gate.pivot.slice(1))}. <b>No grant:</b> no pilot; we apply again in September, money from January 2028.</p>
+    ${foot("Calls: NEDO NEP 2026; GTIE GAP fund 2026 to 2028 · 2027 dates assume both cycles repeat · eligibility not yet checked")}`);
 
   // ---------------------------------------------------------------- 10. risks and impact
   add(15, "s-paper", `
@@ -318,7 +324,7 @@
         <tr><td>A small, friendly pilot</td><td>The bar is set before the pilot; we report every clinic we asked, not only those that said yes.</td></tr>
         <tr><td>Software can be a medical device</td><td>Start as a documentation tool; consult PMDA before the second look.</td></tr>
         <tr><td>Patient data, a wrong translation</td><td>Consent in the patient's language; the security guideline; the doctor decides.</td></tr>
-        <tr><td>Money not yet checked</td><td>Read the JST and NEDO rules before applying; measure the cost of each visit in the pilot.</td></tr>
+        <tr><td>Grant money not yet won</td><td>No grant, no pilot: two calls give up to ${mil(P.grantFound)}; we read their rules first and measure the cost of each visit.</td></tr>
       </tbody></table>
       <div class="sl-impact"><div class="sl-k2">Impact, if it works ${UN}</div><ul class="sl-list">
         <li>Patients understood in their own language</li><li>Fewer missed diagnoses</li><li>Doctors' hours kept for patients</li></ul></div>
@@ -329,12 +335,12 @@
   const NOTES = {
     "Cover": "This is the research-business plan for Mitate, a second look for clinic doctors in Japan, in the course's ten sections. Numbers marked assumed are planning assumptions that our tests will replace.",
     "Contents": "Ten sections, one or two slides each: summary, problem and customer, solution and science, readiness and roadmap, market, business model, competition, team, money, and risks.",
-    "Executive summary": `Mitate listens to the patient in their own language and shows the doctor what must not be missed, the next question and the evidence. Our customers are Japan's general clinics, about a hundred and five thousand. We plan a subscription of ${n0(P.price)} yen a month, and about ${n0(P.trough)} million yen to reach an operating profit in ${P.firstProfit}. Today it runs on fictional patients only. We are raising ${n0(ask.m)} million yen in grants to prove that doctors use it, by December 2027.`,
+    "Executive summary": `Mitate listens to the patient in their own language and shows the doctor what must not be missed, the next question and the evidence. Our customers are Japan's general clinics, about a hundred and five thousand. We plan a subscription of ${n0(P.price)} yen a month, and about ${n0(P.trough)} million yen to reach an operating profit in ${P.firstProfit}. Today it runs on fictional patients only. We are raising ${n0(ask.m)} million yen in grants in spring 2027; once the money arrives, three clinics use it from July to December, to prove that doctors use it.`,
     "Problem": "Diagnosis fails quietly. Four in five missed diagnoses in primary care began in the visit itself. In Japan about half of the malpractice claims against internists concern diagnosis.",
     "Customers": "The doctor uses Mitate; the clinic pays monthly; cities pay for the language add-on. We start with clinics in western Tokyo that see many international students and workers. We have no evidence from users yet: five doctors and five clinics by the sixteenth of December.",
     "Solution and value": "One screen: intake in the patient's language, possibilities each with its source, and the next question. The doctor gets a second look in seconds, the patient is understood, the clinic saves time, and the city gets equal access to care.",
     "The science and our evidence": `Three pieces of research: reading symptoms across languages, finding the evidence with a cached clinic pack and retrieval, and choosing the next question by Bayes' rule and information gain. Our smallest evidence: in a simulation of two thousand fictional patients, after two questions the right cause came first for ${E.d.best} in a hundred, against ${E.d.form} with a fixed form. The patients are built from the model's own numbers, and every method ends at the same accuracy, so this is a lead, not proof.`,
-    "Technology readiness": "On the European scale of technology readiness we are at level three: an experimental proof of concept. The December test with five doctors brings level four. Listen in three real clinics by December 2027 is level seven for Listen. The clinical study and approval are levels eight and nine.",
+    "Technology readiness": "On the European scale of technology readiness we are at level three: an experimental proof of concept. The December test with five doctors brings level four. Listen in three real clinics, from July to December 2027 once the grants arrive, is level seven for Listen. The clinical study and approval are levels eight and nine.",
     "Roadmap and milestones": `Every row has a date, the money, what we want, what it proves, a pass bar set before the test, and what we do if we miss it. By the sixteenth of December, three tests. By the end of 2027, two of the three pilot clinics should agree to pay. By the end of 2028, thirty clinics paying about ${n0(P.price)} yen a month, each won for ${n0(P.cac)} yen or less. By 2030, the clinical study and running costs covered from ${n0(P.breakeven)} clinics.`,
     "Market and why now": `There are ${n0(P.clinics)} general clinics in Japan. If one in a hundred pays ${n0(P.price)} yen a month, that is about ${n0(P.som / 1e6)} million yen a year. The shares and the price are our assumptions. Why now: doctors' overtime is capped, foreign residents are at a record, most clinics are small, and the regulator drafted review points for generative-AI devices this September.`,
     "Business model": `Three tiers. Listen at ${n0(P.listen)} yen a month needs no approval. Second look at ${n0(P.second)} yen adds evidence and the next question. Diagnosis comes after approval. A clinic brings about ${n0(P.gpClinic)} yen of gross profit a year, and the cost of winning it is earned back in ${P.payback} months.`,
@@ -342,7 +348,7 @@
     "Competition, advantage and IP": "Ubie leads AI intake in Japan. Imaging AI reads one kind of picture, and clinician tools from the United States follow US practice. Our edge is a design goal we still have to prove. We have filed no IP; the methods are public, and what we would own is the curated clinic pack, the safety tests per language, and the code.",
     "Team and partners": "Three of us today; the fourth seat is for a clinical lead, and no pilot starts without one. We ask for five doctors or senior medical students for an hour each, ten people who were once lost for words at a clinic, and one clinical mentor. No adviser or partner has agreed yet.",
     "Financial plan": `A five-year plan, every number assumed. Three pilot clinics in 2027, then thirty, a hundred and fifty, four hundred and fifty, and about a thousand clinics by 2031. The cost of each visit is not yet measured, so the margin is an assumption too. Running costs are covered at about ${n0(P.breakeven)} clinics; the first operating profit comes in ${P.firstProfit}.`,
-    "Funding and the ask": `We are raising ${n0(ask.m)} million yen from university and national proof-of-concept grants, JST and NEDO, to run Listen in three clinics, free and with ethics approval, by December 2027. It proves to the seed investors, a university-linked fund and angels, that doctors use it in real visits. The bar: two of the three clinics agree to pay ${n0(P.listen)} yen a month. If not, we do not ask them for the ${n0(seed.m)} million; we sell the language add-on to cities first. We have not yet checked the grant rules.`,
+    "Funding and the ask": `Money comes first, then the pilot. Until the sixteenth of December we need no money: three free tests. From January to March 2027 we apply to two grant calls: ${G[0].name}, up to ${n0(G[0].m)} million yen, with money from April, and the ${G[1].name}, which our university belongs to, up to ${n0(G[1].m)} million yen, from July. That is ${n0(P.grantFound)} of the ${n0(ask.m)} million; the last ${n0(ask.m - P.grantFound)} million we have not found yet. From April to June: ethics approval, a clinical lead and three clinics signed. From July to December: Listen in three clinics, free, six months of real visits. In December we decide. The bar: two of the three clinics agree to pay ${n0(P.listen)} yen a month; then we ask the seed investors, a university-linked fund and angels, for ${n0(seed.m)} million yen. If not, we do not ask them; we sell the language add-on to cities first. If no grant comes, there is no pilot; we apply again in September, with money from January 2028. We have not yet checked who may apply.`,
     "Risks and impact": "Six risks we heard in class, each with what we do: no clinician yet, a pilot that tests Listen rather than the second look, a small friendly pilot, the device rules, patient data and translation, and money we have not checked. If it works, patients are understood in their own language, fewer diagnoses are missed, and doctors keep their hours for patients; all of that is untested. Our rule: set the bar first, collect the data second, show every result. Thank you."
   };
 

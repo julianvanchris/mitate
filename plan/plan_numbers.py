@@ -52,6 +52,12 @@ trough = -min(r["cum"] for r in rows)                        # cash needed befor
 first_profit = next(r["year"] for r in rows if r["op"] > 0)
 stages = [("Grants", "2027", -rows[0]["op"]), ("Seed", "2028", -rows[1]["op"]), ("Series A", "2029 to 2030", -rows[2]["op"] - rows[3]["op"])]
 stages = [(n, w, round(v, -1)) for n, w, v in stages]         # to the nearest ¥10 million
+# the grants for the 2027 pilot: two calls a TUAT team can enter, read 9 Dec 2026 (NEDO NEP 2026 call page; GTIE GAP fund
+# schedule for 2026 to 2028, gtie.jp news 44958). The 2027 dates assume each published cycle repeats; eligibility not yet checked.
+GRANTS = [dict(name="NEDO NEP", course="開拓コース", m=3, call="Jan to Feb 2027", start="April 2027"),    # ¥250,000 a month, up to ¥3 million
+          dict(name="GTIE GAP fund", course="entry course", m=5, call="early Mar 2027", start="July 2027")]  # up to ¥5 million; JST start in July
+grant_found = sum(g["m"] for g in GRANTS)
+assert grant_found == 8 and stages[0][2] - grant_found == 2       # the two calls cover ¥8 of the ¥10 million; ¥2 million not yet found
 spend_team = sum(r["team"] for r in rows if r["op"] < 0)
 spend_acq = sum(r["acq"] for r in rows if r["op"] < 0)
 assert [round(r["rev"], 1) for r in rows] == [0.0, 5.9, 32.4, 108.0, 270.4]
@@ -72,7 +78,7 @@ gates = [
          prove="The next question changes a doctor's plan",
          bar="A plan changes in one of six cases, the planted error is caught, a clinic names who sells to it",
          pivot="Sell the intake and the note alone"),
-    dict(by="Dec 2027", money=f"{stages[0][0]}, ¥{stages[0][2]:.0f} million", goal="Listen in three clinics, free, with ethics approval",
+    dict(by="Dec 2027", money=f"{stages[0][0]}, ¥{stages[0][2]:.0f} million", goal="Grants first; then Listen in three clinics, July to December, free",
          prove="Doctors use it in real visits", bar=f"Two of the three clinics agree to pay ¥{LISTEN:,} a month",
          pivot="Sell the language add-on to cities first"),
     dict(by="Dec 2028", money=f"{stages[1][0]}, ¥{stages[1][2]:.0f} million",
@@ -116,7 +122,7 @@ P = dict(clinics=CLINICS, foreign=FOREIGN, ubie=UBIE, listen=LISTEN, second=SECO
          som=som, gpClinic=gp_clinic, payback=payback, breakeven=breakeven,
          rows=[{k: round(v, 1) if isinstance(v, float) else v for k, v in r.items()} for r in rows],
          trough=round(trough, -1), firstProfit=first_profit, stages=[dict(name=n, when=w, m=v) for n, w, v in stages],
-         teamShare=round(spend_team / (spend_team + spend_acq), 2), gates=gates)
+         teamShare=round(spend_team / (spend_team + spend_acq), 2), gates=gates, grants=GRANTS, grantFound=grant_found)
 (HERE.parent / "site" / "plannum.js").write_text(
     "/* written by plan/plan_numbers.py with asserts; do not edit. Planning assumptions except clinics, foreign, ubie. */\n"
     f"window.MITATE_PLAN = {json.dumps(P)};\n", encoding="utf-8")
